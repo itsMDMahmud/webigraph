@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "title": "The Future of Headless Architecture in 2026",
+    "content": "<h1>The Era of Headless CMS</h1><p>As digital platforms scale, the need for decoupled architectures has never been greater. Headless architecture separates the backend content repository from the frontend presentation layer.</p><h2>Why it matters</h2><ul><li>Lightning fast performance</li><li>Omnichannel delivery</li><li>Enhanced security</li></ul>",
+    "imageUrl": "https://images.unsplash.com/photo-1550439062-609e1531270e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T17:41:25Z"
+  },
+  {
+    "id": 2,
+    "title": "Designing for Conversion: Beyond Aesthetics",
+    "content": "<h1>Function over Form?</h1><p>A beautiful website is useless if it doesn't convert visitors into customers. We explore how micro-interactions, strategic whitespace, and clear visual hierarchy drive user action.</p><blockquote>Good design is good business. - Thomas Watson Jr.</blockquote>",
+    "imageUrl": "https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T17:41:25Z"
+  },
+  {
+    "id": 3,
+    "title": "Mastering Next.js 14 Server Actions",
+    "content": "<p>Server Actions are revolutionizing how we handle data mutations in Next.js. By eliminating the need for boilerplate API routes, developers can now write secure, server-side code directly alongside their components.</p>",
+    "imageUrl": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T19:14:52Z"
+  },
+  {
+    "id": 4,
+    "title": "The Psychology of Dark Mode in UI Design",
+    "content": "<p>Dark mode isn't just a trend; it's a fundamental shift in how users consume digital content. It reduces eye strain, saves battery life on OLED screens, and creates a premium aesthetic that brands love.</p>",
+    "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T19:14:52Z"
+  },
+  {
+    "id": 5,
+    "title": "Why SQLite is Perfect for Edge Computing",
+    "content": "<p>With the rise of edge functions, SQLite is seeing a massive resurgence. Its file-based nature and incredible read performance make it the ideal database for highly distributed, edge-rendered applications.</p>",
+    "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T19:14:52Z"
+  },
+  {
+    "id": 6,
+    "title": "Building Micro-Animations with Framer Motion",
+    "content": "<p>Micro-animations are the difference between a good website and a great one. Framer Motion provides an elegant declarative API that makes complex layout animations incredibly simple to implement.</p>",
+    "imageUrl": "https://images.unsplash.com/photo-1558655146-d09347e92766?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T19:14:52Z"
+  },
+  {
+    "id": 7,
+    "title": "Scaling Node.js Backends for SaaS",
+    "content": "<p>When your SaaS platform hits 10k concurrent users, architecture matters. From clustering and worker threads to Redis caching layers, here is how you scale Node.js beyond a simple Express server.</p>",
+    "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T19:14:52Z"
+  },
+  {
+    "id": 8,
+    "title": "CSS Grid vs Flexbox: The Ultimate Guide",
+    "content": "<p>While Flexbox is great for one-dimensional layouts, CSS Grid offers unparalleled control for complex two-dimensional structures. Knowing when to use which is the hallmark of a senior frontend developer.</p>",
+    "imageUrl": "https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T19:14:52Z"
+  },
+  {
+    "id": 9,
+    "title": "Implementing JWT Authentication Securely",
+    "content": "<p>JSON Web Tokens are powerful, but they are often implemented insecurely. Storing them in localStorage opens you up to XSS attacks. The only truly secure way is using HTTP-only cookies.</p>",
+    "imageUrl": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T19:14:52Z"
+  },
+  {
+    "id": 10,
+    "title": "The Return of Vanilla JavaScript",
+    "content": "<p>As frameworks get heavier, many developers are returning to the basics. Modern browser APIs have made Vanilla JS incredibly powerful, often eliminating the need for heavy libraries like jQuery or even React for simple sites.</p>",
+    "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T19:14:52Z"
+  },
+  {
+    "id": 11,
+    "title": "The Rise of AI-Driven Web Development",
+    "content": "<p>The integration of Large Language Models (LLMs) into developer workflows is changing the fundamentals of software engineering. AI agents are shifting from simple auto-completion to fully autonomous, context-aware coding assistants that can scaffold complete application architectures, fix runtime bugs, and refactor legacy codebases in seconds.</p>",
+    "imageUrl": "/images/blog/ai-driven-web-development.jpg",
+    "createdAt": "2026-05-18T19:19:19Z"
+  },
+  {
+    "id": 12,
+    "title": "Optimizing Core Web Vitals for Modern SaaS",
+    "content": "<p>User experience is heavily quantified by Google's Core Web Vitals. To achieve high SEO ranking and user retention, optimizing Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS), and the newly introduced Interaction to Next Paint (INP) is mandatory. We explore code-splitting, critical CSS injection, and edge caching strategies.</p>",
+    "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T19:19:19Z"
+  },
+  {
+    "id": 13,
+    "title": "Rust and WebAssembly: The Future of Frontend",
+    "content": "<p>When heavy computational power is required in the browser—such as real-time video editing, dynamic graphics rendering, or massive data processing—JavaScript falls short. Rust compiled to WebAssembly (Wasm) bridges this performance gap, offering near-native execution speed with sandboxed browser security.</p>",
+    "imageUrl": "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T19:19:19Z"
+  },
+  {
+    "id": 14,
+    "title": "Designing Event-Driven Microservices Architecture",
+    "content": "<p>Monoliths can only scale so far. Moving towards microservices requires a paradigm shift from synchronous REST calls to asynchronous, event-driven messaging using Apache Kafka or RabbitMQ. This ensures high availability, strict decoupling, and linear system scaling as traffic demands spike.</p>",
+    "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T19:19:19Z"
+  },
+  {
+    "id": 15,
+    "title": "Building Custom LLM Agents with LangChain",
+    "content": "<p>Chatbots are just the tip of the iceberg. True automation comes from constructing LLM-powered agents that utilize toolsets, search engines, and local vector databases (RAG) to autonomously perform complex, multi-step actions. LangChain provides the perfect orchestrator framework to make this possible.</p>",
+    "imageUrl": "https://images.unsplash.com/photo-1527474305487-b87b222841cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T19:19:19Z"
+  },
+  {
+    "id": 16,
+    "title": "The Shift to Server-First Frontend Frameworks",
+    "content": "<p>The industry is experiencing a massive shift from client-side SPA rendering back to the server. Technologies like React Server Components (RSC), Remix, Astro, and Qwik are redefining performance boundaries by rendering HTML on the edge and delivering zero-kilobyte JavaScript bundles to the browser.</p>",
+    "imageUrl": "https://images.unsplash.com/photo-1547082299-de196ea013d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T19:19:19Z"
+  },
+  {
+    "id": 17,
+    "title": "Securing APIs Against Automated Vuln Scanners",
+    "content": "<p>Modern APIs are constantly under probe by malicious botnets. Implementing secure JWT handling via HTTP-only cookies, configuring bulletproof CORS policies, enforcing strict rate-limiting, and employing web application firewalls (WAF) are critical lines of defense for any internet-facing application.</p>",
+    "imageUrl": "https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T19:19:19Z"
+  },
+  {
+    "id": 18,
+    "title": "The Power of Monorepos: TurboRepo and Nx",
+    "content": "<p>Managing multi-package systems or maintaining multiple frontend platforms can quickly become a developer experience nightmare. Combining tooling like Turborepo or Nx allows engineers to consolidate codebases into single monorepos, maximizing shared utilities while preserving isolated, blazing-fast builds.</p>",
+    "imageUrl": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "createdAt": "2026-05-18T19:19:19Z"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "title": "Nexus Financial Dashboard",
+    "tag": "Fintech SaaS",
+    "cat": "SaaS",
+    "year": "2025",
+    "desc": "A comprehensive wealth management dashboard built for high-net-worth individuals, featuring real-time market data integration and advanced predictive analytics.",
+    "img": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "metrics": [
+      "$2B+ Assets Tracked",
+      "40% Faster Load Times",
+      "SOC2 Compliant"
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Aura E-Commerce Platform",
+    "tag": "Luxury Retail",
+    "cat": "Web",
+    "year": "2024",
+    "desc": "A high-conversion, headless Shopify storefront designed for a luxury fashion brand. Engineered for sub-second page loads and seamless mobile checkout.",
+    "img": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
+    "metrics": [
+      "215% Conversion Increase",
+      "Sub-second LCP",
+      "Headless Shopify Integration"
+    ]
+  }
+]

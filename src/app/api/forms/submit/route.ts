@@ -2,11 +2,18 @@ import { NextResponse } from "next/server";
 import {
   EmailConfigError,
   EmailDeliveryError,
+  getEmailProviderStatus,
   sendFormNotificationEmail,
   type FormFieldEntry,
 } from "../../../../lib/email";
 
 export const runtime = "nodejs";
+
+/** Safe, secret-free health check to verify email provider configuration in production. */
+export async function GET() {
+  const status = getEmailProviderStatus();
+  return NextResponse.json(status, { status: status.configured ? 200 : 503 });
+}
 
 type FormSubmitRequest = {
   formName?: unknown;

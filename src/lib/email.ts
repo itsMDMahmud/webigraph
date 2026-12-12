@@ -12,6 +12,12 @@ export type FormNotificationPayload = {
   submittedAt: Date;
 };
 
+export type EmailProviderStatus = {
+  configured: boolean;
+  provider: "resend" | "smtp" | "none";
+  recipient: string;
+};
+
 const DEFAULT_RECIPIENT = "official.webigraph@gmail.com";
 
 function escapeHtml(input: string): string {
@@ -114,13 +120,49 @@ export class EmailDeliveryError extends Error {
   }
 }
 
+function resolveSmtpCredentials() {
+  const user =
+    process.env.SMTP_USER?.trim() ||
+    process.env.EMAIL_USER?.trim() ||
+    process.env.GMAIL_USER?.trim() ||
+    "";
+  const rawPass =
+    process.env.SMTP_PASS?.trim() ||
+    process.env.EMAIL_PASS?.trim() ||
+    process.env.GMAIL_APP_PASSWORD?.trim() ||
+    "";
+  const host = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
+  // Gmail App Passwords are often copied with spaces (e.g. "abcd efgh ijkl mnop")
+  const pass = host.includes("gmail.com") ? rawPass.replace(/\s+/g, "") : rawPass;
+  const port = Number(process.env.SMTP_PORT || 465);
+  const secure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465;
+
+  return { user, pass, host, port, secure };
+}
+
+/**
+ * Returns non-sensitive configuration status for diagnostics.
+ * Never exposes API keys, passwords, or usernames.
+ */
+export function getEmailProviderStatus(): EmailProviderStatus {
+  const recipient = process.env.FORM_RECIPIENT_EMAIL?.trim() || DEFAULT_RECIPIENT;
+  if (process.env.RESEND_API_KEY?.trim()) {
+    return { configured: true, provider: "resend", recipient };
+  }
+  const smtp = resolveSmtpCredentials();
+  if (smtp.user && smtp.pass) {
+    return { configured: true, provider: "smtp", recipient };
+  }
+  return { configured: false, provider: "none", recipient };
+}
+
 /**
  * Sends a formatted form notification email to official.webigraph@gmail.com
  * (or FORM_RECIPIENT_EMAIL if overridden in environment variables).
  *
  * Supports two server-side providers:
  * 1. Resend (when RESEND_API_KEY is set)
- * 2. SMTP / Gmail via Nodemailer (when SMTP_USER and SMTP_PASS are set)
+ * 2. SMTP / Gmail via Nodemailer (when SMTP_USER/EMAIL_USER and SMTP_PASS/EMAIL_PASS are set)
  */
 export async function sendFormNotificationEmail(payload: FormNotificationPayload): Promise<void> {
   const recipient = process.env.FORM_RECIPIENT_EMAIL?.trim() || DEFAULT_RECIPIENT;
@@ -156,21 +198,20 @@ export async function sendFormNotificationEmail(payload: FormNotificationPayload
     return;
   }
 
-  const smtpUser = process.env.SMTP_USER?.trim();
-  const smtpPass = process.env.SMTP_PASS?.trim();
-  if (smtpUser && smtpPass) {
-    const smtpHost = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
-    const smtpPort = Number(process.env.SMTP_PORT || 465);
-    const smtpSecure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : smtpPort === 465;
-    const from = process.env.EMAIL_FROM?.trim() || `"Webigraph Forms" <${smtpUser}>`;
+  const smtp = resolveSmtpCredentials();
+  if (smtp.user && smtp.pass) {
+    const from = process.env.EMAIL_FROM?.trim() || `"Webigraph Forms" <${smtp.user}>`;
 
     const transporter = nodemailer.createTransport({
-      host: smtpHost,
-      port: smtpPort,
-      secure: smtpSecure,
+      host: smtp.host,
+      port: smtp.port,
+      secure: smtp.secure,
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
       auth: {
-        user: smtpUser,
-        pass: smtpPass,
+        user: smtp.user,
+        pass: smtp.pass,
       },
     });
 
@@ -191,7 +232,6 @@ export async function sendFormNotificationEmail(payload: FormNotificationPayload
   }
 
   throw new EmailConfigError(
-    "Email delivery is not configured. Set RESEND_API_KEY or SMTP_USER and SMTP_PASS in .env.local."
+    "Email delivery is not configured. Set RESEND_API_KEY or SMTP_USER and SMTP_PASS in your server environment variables."
   );
 }
-

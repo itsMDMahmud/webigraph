@@ -10,6 +10,7 @@ export function Logo({
   return (
     <Link
       href="/"
+      prefetch={false}
       aria-label="Webigraph home"
       className={`group inline-flex items-center gap-3 no-underline ${className}`}
     >

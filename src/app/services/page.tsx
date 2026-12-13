@@ -159,7 +159,7 @@ export default function ServicesPage() {
                     </div>
 
                     <div className="pt-4">
-                      <Link href="/contact" className="btn btn-primary">
+                      <Link href="/contact" prefetch={false} className="btn btn-primary">
                         Get a Quote
                         <ArrowRight size={15} />
                       </Link>

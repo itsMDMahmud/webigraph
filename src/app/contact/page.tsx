@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { Reveal } from "../../components/ui";
 import { Icon, ArrowRight } from "../../components/Icon";
-import { CONTACT_EMAIL, CONTACT_INFO, SOCIALS } from "../../data/site";
+import { EmailLink } from "../../components/EmailLink";
+import { CONTACT_INFO, SOCIALS } from "../../data/site";
 
 const FIELDS = [
   { id: "name", label: "Full Name", type: "text", placeholder: "Your name", autoComplete: "name", required: true },
@@ -114,7 +114,7 @@ export default function ContactPage() {
       <div className="container-wide">
         <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
           {/* ── LEFT: EDITORIAL CONTACT DIRECTORY ── */}
-          <Reveal className="lg:col-span-5">
+          <div className="hero-enter lg:col-span-5">
             <span className="eyebrow mb-6">Contact</span>
             <h1 className="h1-text mb-6">
               Let&apos;s build something{" "}
@@ -137,7 +137,9 @@ export default function ContactPage() {
                     <div className="font-display text-[14px] font-semibold uppercase tracking-[0.14em] text-txt/60">
                       {info.label}
                     </div>
-                    {info.href ? (
+                    {info.icon === "mail" ? (
+                      <EmailLink className="mt-1 inline-block text-[15.5px] font-semibold text-txt no-underline transition-colors hover:text-lavender" />
+                    ) : info.href ? (
                       <a
                         href={info.href}
                         className="mt-1 inline-block text-[15.5px] font-semibold text-txt no-underline transition-colors hover:text-lavender"
@@ -173,10 +175,10 @@ export default function ContactPage() {
                 ))}
               </ul>
             </div>
-          </Reveal>
+          </div>
 
           {/* ── RIGHT: ARCHITECTURAL FORM PANEL ── */}
-          <Reveal delay={0.08} className="lg:col-span-7">
+          <div className="hero-enter-delay lg:col-span-7">
             {done ? (
               <div
                 role="status"
@@ -274,12 +276,7 @@ export default function ContactPage() {
                     className="border border-lavender/40 bg-transparent px-4 py-3 text-sm text-txt"
                   >
                     {errorMessage}{" "}
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}`}
-                      className="font-semibold text-lavender underline"
-                    >
-                      {CONTACT_EMAIL}
-                    </a>
+                    <EmailLink className="font-semibold text-lavender underline" />
                   </div>
                 )}
 
@@ -295,7 +292,7 @@ export default function ContactPage() {
                 </ul>
               </form>
             )}
-          </Reveal>
+          </div>
         </div>
       </div>
     </main>

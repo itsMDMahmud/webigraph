@@ -1,13 +1,17 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import React, { useEffect, useRef } from "react";
 
-/** Scroll-triggered fade + rise. Reduced-motion users get a plain fade. */
+/**
+ * Progressively-enhanced scroll-triggered fade + rise.
+ * - Ships 100% visible in SSR HTML (never locks content at `opacity: 0` if JS/CDN lags).
+ * - Above-the-fold elements stay immediately visible without flash.
+ * - Below-the-fold elements smoothly animate into view via IntersectionObserver.
+ */
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 24,
   className = "",
 }: {
   children: React.ReactNode;
@@ -16,18 +20,76 @@ export function Reveal({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (
+      typeof window === "undefined" ||
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const rect = el.getBoundingClientRect();
+    // Already in or above the viewport -> keep visible immediately
+    if (rect.top < vh * 0.94) {
+      return;
+    }
+
+    el.dataset.reveal = "hidden";
+
+    const show = () => {
+      // Force layout before switching state so the browser triggers the CSS transition
+      void el.offsetHeight;
+      el.dataset.reveal = "shown";
+    };
+
+    const onEnd = (e: TransitionEvent) => {
+      if (e.target === el) {
+        delete el.dataset.reveal;
+      }
+    };
+    el.addEventListener("transitionend", onEnd);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const currentVh = window.innerHeight || document.documentElement.clientHeight;
+          if (entry.isIntersecting || entry.boundingClientRect.top < currentVh) {
+            show();
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { rootMargin: "0px 0px -24px 0px", threshold: 0.01 }
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("transitionend", onEnd);
+      delete el.dataset.reveal;
+    };
+  }, []);
+
   return (
-    <motion.div
+    <div
       ref={ref}
-      initial={{ opacity: 0, y: reduce ? 0 : y }}
-      animate={inView ? { opacity: 1, y: 0 } : undefined}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay }}
-      className={className}
+      style={
+        {
+          "--reveal-y": `${y}px`,
+          "--reveal-delay": `${delay}s`,
+        } as React.CSSProperties
+      }
+      className={`reveal ${className}`}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -42,24 +104,68 @@ export function ImageReveal({
   delay?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      ref={ref}
-      initial={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0 round 28px)", opacity: 0.4 }}
-      animate={
-        inView
-          ? reduce
-            ? { opacity: 1 }
-            : { clipPath: "inset(0 0 0% 0 round 28px)", opacity: 1 }
-          : undefined
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (
+      typeof window === "undefined" ||
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < vh * 0.94) {
+      return;
+    }
+
+    el.dataset.reveal = "hidden";
+
+    const show = () => {
+      void el.offsetHeight;
+      el.dataset.reveal = "shown";
+    };
+
+    const onEnd = (e: TransitionEvent) => {
+      if (e.target === el) {
+        delete el.dataset.reveal;
       }
-      transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay }}
-      className={className}
+    };
+    el.addEventListener("transitionend", onEnd);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const currentVh = window.innerHeight || document.documentElement.clientHeight;
+          if (entry.isIntersecting || entry.boundingClientRect.top < currentVh) {
+            show();
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { rootMargin: "0px 0px -24px 0px", threshold: 0.01 }
+    );
+
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      el.removeEventListener("transitionend", onEnd);
+      delete el.dataset.reveal;
+    };
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ "--reveal-delay": `${delay}s` } as React.CSSProperties}
+      className={`img-reveal ${className}`}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
-

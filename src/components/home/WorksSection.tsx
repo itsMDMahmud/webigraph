@@ -25,7 +25,7 @@ export function WorksSection() {
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <Link href="/portfolio" className="btn btn-secondary">
+            <Link href="/portfolio" prefetch={false} className="btn btn-secondary">
               View Portfolio
               <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
@@ -35,7 +35,7 @@ export function WorksSection() {
         <div className="grid gap-x-8 gap-y-14 lg:grid-cols-12">
           {FEATURED_WORK.slice(0, 4).map((p, i) => (
             <Reveal key={p.title} delay={(i % 2) * 0.1} className={layout[i]}>
-              <Link href="/portfolio" className="group block no-underline" aria-label={`${p.title} — ${p.tag}`}>
+              <Link href="/portfolio" prefetch={false} className="group block no-underline" aria-label={`${p.title} — ${p.tag}`}>
                 <ImageReveal delay={0.05}>
                   <div className="glass glow-bottom overflow-hidden p-2.5 transition-transform duration-500 group-hover:-translate-y-2">
                     <div className="relative z-10 aspect-[16/11] overflow-hidden rounded-[20px]">

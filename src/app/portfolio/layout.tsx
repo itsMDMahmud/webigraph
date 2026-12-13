@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Portfolio | Webigraph",
+  title: "Portfolio",
   description: "View our selected work and case studies. See how we build digital experiences that convert and scale.",
   openGraph: {
     title: "Webigraph Portfolio",

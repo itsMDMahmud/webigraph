@@ -37,12 +37,7 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <motion.header
-      initial={{ opacity: 0, y: -24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-x-0 top-0 z-[100] px-3 pt-3 sm:px-6 sm:pt-4"
-    >
+    <header className="fixed inset-x-0 top-0 z-[100] px-3 pt-3 sm:px-6 sm:pt-4">
       <div
         className={`mx-auto flex max-w-[1180px] items-center justify-between rounded-full border px-4 py-2.5 pl-5 transition-all duration-300 sm:px-5 sm:pl-6 ${
           scrolled || mobileOpen
@@ -57,6 +52,7 @@ export function Navbar() {
             <Link
               key={href}
               href={href}
+              prefetch={false}
               className="nav-link"
               aria-current={isActive(pathname, href) ? "page" : undefined}
             >
@@ -66,7 +62,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/contact" className="btn btn-primary btn-sm hidden lg:inline-flex">
+          <Link href="/contact" prefetch={false} className="btn btn-primary btn-sm hidden lg:inline-flex">
             Start a Project
             <ArrowRight size={16} aria-hidden="true" className="btn-arrow" />
           </Link>
@@ -105,6 +101,7 @@ export function Navbar() {
                 >
                   <Link
                     href={href}
+                    prefetch={false}
                     aria-current={isActive(pathname, href) ? "page" : undefined}
                     className="flex items-center justify-between rounded-2xl px-5 py-4 font-display text-[20px] font-medium text-txt no-underline transition-colors hover:bg-white/10 aria-[current=page]:bg-violet/20 aria-[current=page]:text-white"
                   >
@@ -113,7 +110,7 @@ export function Navbar() {
                   </Link>
                 </motion.div>
               ))}
-              <Link href="/contact" className="btn btn-primary btn-lg m-2 mt-3">
+              <Link href="/contact" prefetch={false} className="btn btn-primary btn-lg m-2 mt-3">
                 Start a Project
                 <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
               </Link>
@@ -121,6 +118,6 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

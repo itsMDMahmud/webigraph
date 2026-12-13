@@ -50,16 +50,16 @@ export function PageHero({
       <AmbientGlow className="-left-48 top-24" size={420} tone="navy" opacity={0.9} animate={false} />
       <div className="container-wide relative">
         <div className={`grid items-end gap-12 ${visual ? "lg:grid-cols-[1.2fr_0.8fr]" : ""}`}>
-          <Reveal>
+          <div className="hero-enter">
             <span className="eyebrow mb-6">{eyebrow}</span>
             <h1 className="h1-text max-w-3xl">{title}</h1>
             {description && <p className="body-lg mt-6 max-w-xl">{description}</p>}
             {children && <div className="mt-9">{children}</div>}
-          </Reveal>
+          </div>
           {visual && (
-            <Reveal delay={0.1} className="relative">
+            <div className="hero-enter-delay relative">
               {visual}
-            </Reveal>
+            </div>
           )}
         </div>
       </div>
@@ -91,7 +91,7 @@ export function CtaBanner({
               {eyebrow && <span className="eyebrow mb-6">{eyebrow}</span>}
               <h2 className="h2-text text-[clamp(32px,4.6vw,60px)]">{title}</h2>
               {text && <p className="body-lg mx-auto mt-5 max-w-xl">{text}</p>}
-              <Link href={href} className="btn btn-primary btn-lg mt-10">
+              <Link href={href} prefetch={false} className="btn btn-primary btn-lg mt-10">
                 {cta}
                 <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
               </Link>

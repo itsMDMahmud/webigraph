@@ -46,6 +46,7 @@ function PostCard({
     return (
       <Link
         href={getPostHref(blog)}
+        prefetch={false}
         className="group grid flex-1 items-stretch border-b border-white/10 py-6 no-underline transition-colors first:pt-0 last:border-b-0 sm:grid-cols-[172px_1fr] sm:gap-6"
       >
         <span className="relative mb-4 block aspect-[16/10] overflow-hidden rounded-2xl border border-white/12 bg-white/[0.05] sm:mb-0 sm:aspect-auto sm:min-h-[128px]">
@@ -81,7 +82,7 @@ function PostCard({
       interactive
       className="h-full overflow-hidden"
     >
-      <Link href={getPostHref(blog)} className="group flex h-full flex-col no-underline">
+      <Link href={getPostHref(blog)} prefetch={false} className="group flex h-full flex-col no-underline">
         <div
           className={`relative w-full overflow-hidden border-b border-white/10 bg-white/[0.05] ${
             big ? "h-[280px] md:h-[380px]" : "h-[220px]"

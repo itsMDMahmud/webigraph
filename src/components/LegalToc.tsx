@@ -277,7 +277,7 @@ export function LegalToc({
           <p className="font-display text-[14px] font-semibold uppercase tracking-[0.14em] text-txt/60">
             Related Document
           </p>
-          <Link href={siblingLink.href} className="link-arrow mt-2">
+          <Link href={siblingLink.href} prefetch={false} className="link-arrow mt-2">
             {siblingLink.label}
             <ArrowRight size={14} />
           </Link>

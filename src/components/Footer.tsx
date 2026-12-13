@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, Clock } from "lucide-react";
 import { Logo } from "./Logo";
 import { AmbientGlow } from "./AmbientGlow";
+import { EmailLink } from "./EmailLink";
 import { CONTACT_INFO, FOOTER_COLUMNS, SOCIALS } from "../data/site";
 
 const ICONS = { mail: Mail, pin: MapPin, clock: Clock } as const;
@@ -47,6 +48,7 @@ export function Footer() {
                   <li key={l.label}>
                     <Link
                       href={l.href}
+                      prefetch={false}
                       className="text-[15px] text-[#ffffffa6] no-underline transition-colors hover:text-white"
                     >
                       {l.label}
@@ -70,7 +72,9 @@ export function Footer() {
                     <span className="mt-1 text-lavender">
                       <I size={17} aria-hidden="true" />
                     </span>
-                    {c.href ? (
+                    {c.icon === "mail" ? (
+                      <EmailLink className="text-[#ffffffa6] no-underline transition-colors hover:text-white" />
+                    ) : c.href ? (
                       <a href={c.href} className="text-[#ffffffa6] no-underline transition-colors hover:text-white">
                         {c.value}
                       </a>

@@ -15,12 +15,6 @@ import { MagneticButton } from "../MagneticButton";
 import { AmbientGlow } from "../AmbientGlow";
 import type { WorkItem } from "../../data/home";
 
-const container = { hidden: {}, visible: { transition: { staggerChildren: 0.11, delayChildren: 0.15 } } };
-const item = {
-  hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as const } },
-};
-
 function FloatingChip({
   className,
   delay,
@@ -79,8 +73,8 @@ export function HeroSection({ lead }: { lead: WorkItem }) {
 
       <div className="container-wide relative">
         <div className="grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
-          <motion.div variants={container} initial="hidden" animate="visible">
-            <motion.div variants={item} className="mb-8">
+          <div className="hero-enter">
+            <div className="mb-8">
               <span className="glass inline-flex items-center gap-3 !rounded-full px-5 py-2.5 text-[14px] font-medium text-txt">
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-lavender opacity-70 motion-safe:animate-ping" />
@@ -88,36 +82,33 @@ export function HeroSection({ lead }: { lead: WorkItem }) {
                 </span>
                 <span className="relative z-10">Available for Projects — 2025</span>
               </span>
-            </motion.div>
+            </div>
 
-            <motion.h1 variants={item} className="display-text mb-7">
+            <h1 className="display-text mb-7">
               We Build
               <br />
               Digital <span className="text-violet-gradient">Experiences</span>
               <br />
               That Convert
-            </motion.h1>
+            </h1>
 
-            <motion.p variants={item} className="body-lg mb-11 max-w-lg">
+            <p className="body-lg mb-11 max-w-lg">
               A boutique digital agency crafting premium websites, SaaS platforms, and digital products for brands
               that refuse to be ordinary.
-            </motion.p>
+            </p>
 
-            <motion.div variants={item} className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <MagneticButton href="/contact">Start a Project</MagneticButton>
               <MagneticButton href="/portfolio" variant="secondary" arrow={false}>
                 View Our Work
               </MagneticButton>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Visual composition */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
             style={{ y: parallax }}
-            className="relative mx-auto w-full max-w-[560px] lg:max-w-none"
+            className="hero-enter-delay relative mx-auto w-full max-w-[560px] lg:max-w-none"
           >
             <FloatingChip className="-left-2 top-8 sm:-left-8" delay={0} Icon={Code2} label="Web Development" />
             <FloatingChip className="-right-1 top-[42%] sm:-right-6" delay={-2.5} Icon={Palette} label="UI/UX Design" />

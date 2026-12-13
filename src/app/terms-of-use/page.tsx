@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalDocument, type LegalSection } from "../../components/LegalDocument";
-import { CONTACT_EMAIL } from "../../data/site";
+import { EmailLink } from "../../components/EmailLink";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
@@ -29,7 +29,7 @@ const SECTIONS: LegalSection[] = [
           </code>
           , &ldquo;Webigraph,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;). By
           accessing or using this Website, you agree to be bound by these Terms of Use and our{" "}
-          <Link href="/privacy-policy" className="text-lavender underline">
+          <Link href="/privacy-policy" prefetch={false} className="text-lavender underline">
             Privacy Policy
           </Link>
           .
@@ -232,9 +232,7 @@ const SECTIONS: LegalSection[] = [
           </p>
           <p className="mt-1">
             Email:{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-lavender underline">
-              {CONTACT_EMAIL}
-            </a>
+            <EmailLink className="text-lavender underline" />
           </p>
         </div>
       </>

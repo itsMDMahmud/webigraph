@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Layers, Monitor, Gem } from "lucide-react";
 import { GlassCard } from "./GlassCard";
+import { Reveal } from "./Reveal";
 
 type Service = {
   id: string;
@@ -83,12 +84,10 @@ export function OverlapServiceCards() {
         const center = s.slot === 0;
         const side = s.slot;
         return (
-          <motion.div
+          <Reveal
             key={s.id}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+            y={32}
+            delay={i * 0.1}
             className={
               center
                 ? "relative z-30 lg:w-[430px] lg:shrink-0"
@@ -153,6 +152,7 @@ export function OverlapServiceCards() {
                 <div className="mt-auto pt-8">
                   <Link
                     href="/services"
+                    prefetch={false}
                     className="group inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-3 font-display text-[14px] font-semibold text-white no-underline backdrop-blur-md transition-colors hover:border-lavender/60 hover:bg-white/15"
                   >
                     Explore
@@ -165,7 +165,7 @@ export function OverlapServiceCards() {
                 </div>
               </GlassCard>
             </motion.div>
-          </motion.div>
+          </Reveal>
         );
       })}
     </div>

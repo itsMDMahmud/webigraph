@@ -80,7 +80,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
             </ul>
           )}
 
-          <Link href="/contact" className="btn btn-primary mt-9" onClick={onClose}>
+          <Link href="/contact" prefetch={false} className="btn btn-primary mt-9" onClick={onClose}>
             Start a Project
             <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
           </Link>

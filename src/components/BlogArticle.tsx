@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { GlassCard } from "./GlassCard";
 import { AmbientGlow } from "./AmbientGlow";
@@ -39,6 +38,7 @@ export function BlogArticle({
           <nav aria-label="Breadcrumb" className="mb-10">
             <Link
               href="/blog"
+              prefetch={false}
               className="inline-flex items-center gap-2 font-display text-[14px] font-medium text-txt/70 no-underline transition-colors hover:text-lavender"
             >
               <ArrowLeft size={16} aria-hidden="true" />
@@ -46,11 +46,7 @@ export function BlogArticle({
             </Link>
           </nav>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          >
+          <div className="hero-enter">
             <div className="mb-6 flex flex-wrap items-center gap-3">
               <span className="meta-tag">{blog.category}</span>
               <span className="inline-flex items-center gap-1.5 text-[14px] text-txt/65">
@@ -70,18 +66,13 @@ export function BlogArticle({
 
             <h1 className="h1-text max-w-4xl">{blog.title}</h1>
             <p className="body-lg mt-5 max-w-3xl">{blog.excerpt}</p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* ── HERO IMAGE ── */}
       {blog.imageUrl && (
-        <motion.section
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className="pt-10 pb-14 md:pt-12 md:pb-20"
-        >
+        <section className="hero-enter-delay pt-10 pb-14 md:pt-12 md:pb-20">
           <div className="container-wide">
             <div className="glass overflow-hidden p-2.5">
               <div className="relative z-10 h-[clamp(240px,44vw,520px)] overflow-hidden rounded-[20px] bg-white/[0.05]">
@@ -96,18 +87,13 @@ export function BlogArticle({
               </div>
             </div>
           </div>
-        </motion.section>
+        </section>
       )}
 
       {/* ── ARTICLE BODY ── */}
       <section className={blog.imageUrl ? "" : "pt-16"}>
         <div className="container-wide flex justify-center">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.14 }}
-            className="w-full max-w-[740px]"
-          >
+          <div className="hero-enter-delay w-full max-w-[740px]">
             <article
               className="article-body"
               dangerouslySetInnerHTML={{ __html: blog.content }}
@@ -145,17 +131,17 @@ export function BlogArticle({
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3">
-                  <Link href="/contact" className="btn btn-primary">
+                  <Link href="/contact" prefetch={false} className="btn btn-primary">
                     Start a Project
                     <ArrowRight size={16} className="btn-arrow" aria-hidden="true" />
                   </Link>
-                  <Link href="/services" className="btn btn-secondary">
+                  <Link href="/services" prefetch={false} className="btn btn-secondary">
                     Our Services
                   </Link>
                 </div>
               </div>
             </GlassCard>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -173,7 +159,7 @@ export function BlogArticle({
                   Related engineering &amp; design guides
                 </h2>
               </div>
-              <Link href="/blog" className="link-arrow">
+              <Link href="/blog" prefetch={false} className="link-arrow">
                 View all articles
                 <ArrowRight size={15} className="btn-arrow" aria-hidden="true" />
               </Link>
@@ -184,6 +170,7 @@ export function BlogArticle({
                 <GlassCard key={rel.id} as="article" interactive className="h-full overflow-hidden">
                   <Link
                     href={getPostHref(rel)}
+                    prefetch={false}
                     className="group flex h-full flex-col no-underline"
                   >
                     <div className="relative h-[196px] w-full overflow-hidden border-b border-white/10 bg-white/[0.05]">

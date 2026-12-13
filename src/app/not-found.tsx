@@ -13,7 +13,7 @@ export default function NotFound() {
           <p className="body-lg mt-4">
             The page you&apos;re looking for doesn&apos;t exist or has moved.
           </p>
-          <Link href="/" className="btn btn-primary btn-lg mt-8">
+          <Link href="/" prefetch={false} className="btn btn-primary btn-lg mt-8">
             Back to home
             <ArrowRight />
           </Link>

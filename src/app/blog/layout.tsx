@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Web Development, Next.js & UI/UX Journal",
+  title: {
+    default: "Web Development, Next.js & UI/UX Journal",
+    template: "%s | Webigraph",
+  },
   description:
     "Engineering guides and design perspectives from Webigraph on Next.js, React Server Components, UI/UX design systems, technical SEO, Core Web Vitals, and SaaS web applications.",
   keywords: [

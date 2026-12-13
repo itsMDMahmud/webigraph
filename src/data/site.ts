@@ -8,10 +8,17 @@ export const NAV_LINKS = [
 
 export const CONTACT_EMAIL = "hello@webigraph.com";
 
-export const CONTACT_INFO = [
-  { label: "Email", value: CONTACT_EMAIL, icon: "mail" as const, href: `mailto:${CONTACT_EMAIL}` },
-  { label: "Location", value: "San Francisco, CA / Remote Worldwide", icon: "pin" as const },
-  { label: "Response Time", value: "Within 24 hours", icon: "clock" as const },
+export type ContactInfoItem = {
+  label: string;
+  value: string;
+  icon: "mail" | "pin" | "clock";
+  href?: string;
+};
+
+export const CONTACT_INFO: ContactInfoItem[] = [
+  { label: "Email", value: CONTACT_EMAIL, icon: "mail", href: `mailto:${CONTACT_EMAIL}` },
+  { label: "Location", value: "San Francisco, CA / Remote Worldwide", icon: "pin" },
+  { label: "Response Time", value: "Within 24 hours", icon: "clock" },
 ];
 
 /** Social profiles. Update the URLs here and they change everywhere. */

@@ -7,6 +7,38 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "images.unsplash.com" },
     ],
   },
+  async headers() {
+    return [
+      // Prevent Hostinger Edge CDN (hcdn) & Cloudflare from cross-caching HTML vs RSC payloads
+      // (since hcdn ignores `Vary: rsc`) or serving stale HTML pointing to old JS chunk hashes.
+      {
+        source: "/((?!_next/static|_next/image|images|favicon\\.ico).*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "private, no-cache, no-store, max-age=0, must-revalidate",
+          },
+          {
+            key: "CDN-Cache-Control",
+            value: "no-store",
+          },
+          {
+            key: "Cloudflare-CDN-Cache-Control",
+            value: "no-store",
+          },
+        ],
+      },
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       // Updated Next.js 14 article -> updated Next.js 16 & React 19 canonical slug

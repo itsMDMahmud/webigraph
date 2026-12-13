@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "./Icon";
 import { LegalToc } from "./LegalToc";
-import { CONTACT_EMAIL } from "../data/site";
+import { EmailLink } from "./EmailLink";
 
 export type LegalSection = {
   id: string;
@@ -51,12 +51,7 @@ export function LegalDocument({
                 Contact
               </dt>
               <dd className="mt-1">
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="font-medium text-lavender no-underline hover:underline"
-                >
-                  {CONTACT_EMAIL}
-                </a>
+                <EmailLink className="font-medium text-lavender no-underline hover:underline" />
               </dd>
             </div>
           </dl>
@@ -115,16 +110,11 @@ export function LegalDocument({
                   </h2>
                   <p className="mt-1.5 text-sm text-txt/70">
                     Reach our team directly at{" "}
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}`}
-                      className="text-lavender underline underline-offset-4"
-                    >
-                      {CONTACT_EMAIL}
-                    </a>
+                    <EmailLink className="text-lavender underline underline-offset-4" />
                     .
                   </p>
                 </div>
-                <Link href="/contact" className="btn btn-on-dark shrink-0">
+                <Link href="/contact" prefetch={false} className="btn btn-on-dark shrink-0">
                   Contact Us
                   <ArrowRight size={14} />
                 </Link>

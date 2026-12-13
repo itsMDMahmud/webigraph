@@ -392,7 +392,37 @@
   .article-body code { background: rgba(139,92,246,0.18); color: var(--lavender); padding: 2px 7px; border-radius: 6px; font-size: 0.9em; }
   .article-body strong { color: var(--text); }
 
-  /* ── Ambient motion ── */
+  /* ── Ambient & progressive entrance motion ── */
+  .page-enter { animation: pageEnter 0.32s ease-out; }
+  .hero-enter { animation: heroEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+  .hero-enter-delay { animation: heroEnter 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.08s backwards; }
+
+  .reveal[data-reveal="hidden"] {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-y, 24px), 0);
+    transition: none;
+  }
+  .reveal[data-reveal="shown"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s);
+  }
+
+  .img-reveal[data-reveal="hidden"] {
+    opacity: 0.35;
+    clip-path: inset(0 0 100% 0 round 28px);
+    transition: none;
+  }
+  .img-reveal[data-reveal="shown"] {
+    opacity: 1;
+    clip-path: inset(0 0 0% 0 round 28px);
+    transition:
+      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s),
+      clip-path 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0s);
+  }
+
   .float-y { animation: floatY 7s ease-in-out infinite; }
   .float-y-slow { animation: floatY 11s ease-in-out infinite; }
   .glow-pulse { animation: glowPulse 9s ease-in-out infinite; }
@@ -414,6 +444,14 @@
   .skip-link:focus { top: 16px; }
 }
 
+@keyframes pageEnter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes heroEnter {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: none; }
+}
 @keyframes floatY {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-14px); }
@@ -425,7 +463,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .float-y, .float-y-slow, .glow-pulse { animation: none; }
+  .page-enter, .hero-enter, .hero-enter-delay, .float-y, .float-y-slow, .glow-pulse { animation: none; }
+  .reveal[data-reveal="hidden"], .reveal[data-reveal="shown"],
+  .img-reveal[data-reveal="hidden"], .img-reveal[data-reveal="shown"] {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
   .btn, .glass, .panel { transition: none; }
   .btn:hover { transform: none; }
 }

@@ -55,6 +55,7 @@ export function MagneticButton({
     >
       <Link
         href={href}
+        prefetch={false}
         className={`btn ${variant === "primary" ? "btn-primary" : "btn-secondary"} ${
           size === "lg" ? "btn-lg" : ""
         } ${className}`}

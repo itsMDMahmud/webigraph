@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalDocument, type LegalSection } from "../../components/LegalDocument";
-import { CONTACT_EMAIL } from "../../data/site";
+import { EmailLink } from "../../components/EmailLink";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -52,9 +52,7 @@ const SECTIONS: LegalSection[] = [
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong>Information You Voluntarily Provide:</strong> When you contact us via email at{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-lavender underline">
-              {CONTACT_EMAIL}
-            </a>{" "}
+            <EmailLink className="text-lavender underline" />{" "}
             or through our contact form, you may provide your full name, email address, company
             name, estimated project budget, and project details.
           </li>
@@ -203,9 +201,7 @@ const SECTIONS: LegalSection[] = [
         </ul>
         <p>
           To exercise any of these rights, please email{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="text-lavender underline">
-            {CONTACT_EMAIL}
-          </a>{" "}
+          <EmailLink className="text-lavender underline" />{" "}
           with sufficient information to verify your identity and describe your request. We will
           respond within the timeframe required by applicable law.
         </p>
@@ -264,9 +260,7 @@ const SECTIONS: LegalSection[] = [
           </p>
           <p className="mt-1">
             Email:{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-lavender underline">
-              {CONTACT_EMAIL}
-            </a>
+            <EmailLink className="text-lavender underline" />
           </p>
         </div>
       </>

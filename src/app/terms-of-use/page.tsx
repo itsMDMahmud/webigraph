@@ -24,12 +24,12 @@ const SECTIONS: LegalSection[] = [
         <p>
           Welcome to <strong>https://webigraph.com</strong> (the &ldquo;Website&rdquo;), operated by{" "}
           <strong>Webigraph</strong> (
-          <code className="bg-neutral-light px-1.5 py-0.5 text-xs text-brand-ocean">
+          <code className="bg-white/[0.05] px-1.5 py-0.5 text-[14px] text-lavender">
             [Legal Entity Name, e.g., Webigraph LLC]
           </code>
           , &ldquo;Webigraph,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;). By
           accessing or using this Website, you agree to be bound by these Terms of Use and our{" "}
-          <Link href="/privacy-policy" className="text-brand-ocean underline">
+          <Link href="/privacy-policy" className="text-lavender underline">
             Privacy Policy
           </Link>
           .
@@ -166,7 +166,7 @@ const SECTIONS: LegalSection[] = [
         <p>
           Where liability cannot be excluded under applicable law, Webigraph&apos;s total aggregate
           liability arising out of or relating to your use of this Website shall not exceed{" "}
-          <code className="bg-neutral-light px-1.5 py-0.5 text-xs text-brand-ocean">
+          <code className="bg-white/[0.05] px-1.5 py-0.5 text-[14px] text-lavender">
             [Liability Cap, e.g., USD $100]
           </code>
           .
@@ -188,7 +188,7 @@ const SECTIONS: LegalSection[] = [
         <p>
           These Terms of Use and any dispute arising out of or relating to them shall be governed by
           and construed in accordance with the laws of{" "}
-          <code className="bg-neutral-light px-1.5 py-0.5 text-xs text-brand-ocean">
+          <code className="bg-white/[0.05] px-1.5 py-0.5 text-[14px] text-lavender">
             [Governing Jurisdiction, e.g., the State of California, United States]
           </code>
           , without regard to conflict-of-law principles.
@@ -196,7 +196,7 @@ const SECTIONS: LegalSection[] = [
         <p>
           Any legal action or proceeding relating to your use of the Website shall be brought
           exclusively in the courts located in{" "}
-          <code className="bg-neutral-light px-1.5 py-0.5 text-xs text-brand-ocean">
+          <code className="bg-white/[0.05] px-1.5 py-0.5 text-[14px] text-lavender">
             [Venue, e.g., San Francisco County, California]
           </code>
           , and you consent to the personal jurisdiction of such courts, unless otherwise required
@@ -218,21 +218,21 @@ const SECTIONS: LegalSection[] = [
           revised Terms.
         </p>
         <p>For questions regarding these Terms of Use, please contact:</p>
-        <div className="border border-neutral-border bg-neutral-off p-5 text-sm leading-relaxed">
-          <p className="font-display font-semibold text-brand-midnight">Webigraph</p>
+        <div className="border border-white/10 bg-white/[0.03] p-5 text-sm leading-relaxed">
+          <p className="font-display font-semibold text-txt">Webigraph</p>
           <p>
-            <code className="bg-neutral-light px-1.5 py-0.5 text-xs text-brand-ocean">
+            <code className="bg-white/[0.05] px-1.5 py-0.5 text-[14px] text-lavender">
               [Legal Entity Name]
             </code>
           </p>
           <p>
-            <code className="bg-neutral-light px-1.5 py-0.5 text-xs text-brand-ocean">
+            <code className="bg-white/[0.05] px-1.5 py-0.5 text-[14px] text-lavender">
               [Registered Street Address, San Francisco, CA, USA]
             </code>
           </p>
           <p className="mt-1">
             Email:{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-ocean underline">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-lavender underline">
               {CONTACT_EMAIL}
             </a>
           </p>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Reveal } from "../../components/ui";
 import { Icon, ArrowRight } from "../../components/Icon";
 import { CONTACT_EMAIL, CONTACT_INFO, SOCIALS } from "../../data/site";
@@ -35,10 +35,12 @@ export default function ContactPage() {
     company: "",
     budget: "",
     message: "",
+    honeypot: "",
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
+  const inFlightRef = useRef(false);
   const submitting = status === "submitting";
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -53,10 +55,13 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (inFlightRef.current || status === "sent") return;
+
     const found = validate(form);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
+    inFlightRef.current = true;
     setStatus("submitting");
     setErrorMessage("");
 
@@ -67,6 +72,7 @@ export default function ContactPage() {
         body: JSON.stringify({
           formName: "Contact / Project Inquiry Form",
           replyTo: form.email.trim(),
+          honeypot: form.honeypot,
           fields: [
             { label: "Full Name", value: form.name.trim() },
             { label: "Email Address", value: form.email.trim() },
@@ -78,10 +84,10 @@ export default function ContactPage() {
       });
 
       const data = (await res.json().catch(() => null)) as
-        | { success?: boolean; error?: string }
+        | { success?: boolean; messageId?: string; error?: string }
         | null;
 
-      if (res.ok && data?.success) {
+      if (res.ok && data?.success && data?.messageId) {
         setStatus("sent");
         return;
       }
@@ -96,13 +102,15 @@ export default function ContactPage() {
         "Unable to reach the server. Please check your connection and try again, or email us directly."
       );
       setStatus("error");
+    } finally {
+      inFlightRef.current = false;
     }
   };
 
   const done = status === "sent";
 
   return (
-    <main className="min-h-screen bg-white pt-36 pb-24 md:pt-44 md:pb-32">
+    <main className="min-h-screen bg-transparent pt-40 pb-24 md:pt-48 md:pb-32">
       <div className="container-wide">
         <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
           {/* ── LEFT: EDITORIAL CONTACT DIRECTORY ── */}
@@ -116,28 +124,28 @@ export default function ContactPage() {
               Whether you have a fully formed brief or just a rough idea — we&apos;re ready to listen and help you shape it into something extraordinary.
             </p>
 
-            <ul className="mb-12 border-t border-neutral-border">
+            <ul className="mb-12 border-t border-white/10">
               {CONTACT_INFO.map((info) => (
                 <li
                   key={info.label}
-                  className="flex items-start gap-4 border-b border-neutral-border py-5"
+                  className="flex items-start gap-4 border-b border-white/10 py-5"
                 >
-                  <span className="mt-1 text-brand-ocean">
+                  <span className="mt-1 text-lavender">
                     <Icon name={info.icon} size={18} />
                   </span>
                   <div>
-                    <div className="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-muted">
+                    <div className="font-display text-[14px] font-semibold uppercase tracking-[0.14em] text-txt/60">
                       {info.label}
                     </div>
                     {info.href ? (
                       <a
                         href={info.href}
-                        className="mt-1 inline-block text-[15.5px] font-semibold text-brand-midnight no-underline transition-colors hover:text-brand-ocean"
+                        className="mt-1 inline-block text-[15.5px] font-semibold text-txt no-underline transition-colors hover:text-lavender"
                       >
                         {info.value}
                       </a>
                     ) : (
-                      <div className="mt-1 text-[15.5px] font-semibold text-brand-midnight">
+                      <div className="mt-1 text-[15.5px] font-semibold text-txt">
                         {info.value}
                       </div>
                     )}
@@ -147,7 +155,7 @@ export default function ContactPage() {
             </ul>
 
             <div>
-              <div className="mb-4 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-muted">
+              <div className="mb-4 font-display text-[14px] font-semibold uppercase tracking-[0.14em] text-txt/60">
                 Follow Us
               </div>
               <ul className="flex flex-wrap gap-2.5">
@@ -172,9 +180,9 @@ export default function ContactPage() {
             {done ? (
               <div
                 role="status"
-                className="panel flex flex-col items-start gap-4 bg-neutral-off p-10 md:p-14"
+                className="panel flex flex-col items-start gap-4 bg-white/[0.03] p-10 md:p-14"
               >
-                <span className="flex h-12 w-12 items-center justify-center bg-brand-ocean text-white">
+                <span className="flex h-12 w-12 items-center justify-center bg-violet text-white">
                   <Icon name="check" size={22} strokeWidth={2.6} />
                 </span>
                 <h2 className="h3-text text-[clamp(24px,2.8vw,32px)]">Message sent.</h2>
@@ -186,8 +194,22 @@ export default function ContactPage() {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="panel flex flex-col gap-6 bg-neutral-off p-7 md:p-12"
+                className="panel flex flex-col gap-6 bg-white/[0.03] p-7 md:p-12"
               >
+                {/* Invisible anti-bot honeypot field */}
+                <div aria-hidden="true" className="hidden">
+                  <label htmlFor="honeypot">Leave this field empty</label>
+                  <input
+                    id="honeypot"
+                    name="honeypot"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={form.honeypot}
+                    onChange={handleChange}
+                  />
+                </div>
+
                 <div className="grid gap-6 md:grid-cols-2">
                   {FIELDS.map((f) => (
                     <div key={f.id}>
@@ -249,23 +271,23 @@ export default function ContactPage() {
                 {status === "error" && (
                   <div
                     role="alert"
-                    className="border border-brand-steel/40 bg-white px-4 py-3 text-sm text-brand-navy"
+                    className="border border-lavender/40 bg-transparent px-4 py-3 text-sm text-txt"
                   >
                     {errorMessage}{" "}
                     <a
                       href={`mailto:${CONTACT_EMAIL}`}
-                      className="font-semibold text-brand-ocean underline"
+                      className="font-semibold text-lavender underline"
                     >
                       {CONTACT_EMAIL}
                     </a>
                   </div>
                 )}
 
-                <ul className="flex flex-wrap gap-x-6 gap-y-2 border-t border-neutral-border pt-5">
+                <ul className="flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-5">
                   {["Replies within 24 hours", "No spam, ever", "Free initial consultation"].map(
                     (t) => (
-                      <li key={t} className="flex items-center gap-2 text-xs font-medium text-neutral-muted">
-                        <span className="h-1.5 w-1.5 bg-brand-ocean" aria-hidden="true" />
+                      <li key={t} className="flex items-center gap-2 text-[14px] font-medium text-txt/60">
+                        <span className="h-1.5 w-1.5 bg-violet" aria-hidden="true" />
                         {t}
                       </li>
                     )

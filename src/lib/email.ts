@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { Resend } from "resend";
 
 export type FormFieldEntry = {
   label: string;
@@ -10,15 +11,50 @@ export type FormNotificationPayload = {
   fields: FormFieldEntry[];
   replyTo?: string;
   submittedAt: Date;
+  idempotencyKey?: string;
 };
 
 export type EmailProviderStatus = {
   configured: boolean;
   provider: "resend" | "smtp" | "none";
   recipient: string;
+  sender: string;
+};
+
+export type EmailSendResult = {
+  provider: "resend" | "smtp";
+  messageId?: string;
 };
 
 const DEFAULT_RECIPIENT = "official.webigraph@gmail.com";
+const DEFAULT_SENDER_EMAIL = "hello@webigraph.com";
+
+function stripWrappingQuotes(value: string): string {
+  if (
+    (value.startsWith('"') && value.endsWith('"')) ||
+    (value.startsWith("'") && value.endsWith("'"))
+  ) {
+    return value.slice(1, -1).trim();
+  }
+  return value;
+}
+
+export function resolveRecipientEmail(): string {
+  const raw = process.env.FORM_RECIPIENT_EMAIL?.trim();
+  return raw ? stripWrappingQuotes(raw) : DEFAULT_RECIPIENT;
+}
+
+export function resolveSenderHeader(fallbackEmail = DEFAULT_SENDER_EMAIL): string {
+  const raw =
+    process.env.FORM_SENDER_EMAIL?.trim() ||
+    process.env.EMAIL_FROM?.trim() ||
+    fallbackEmail;
+  const cleaned = stripWrappingQuotes(raw);
+  if (cleaned.includes("<") && cleaned.includes(">")) {
+    return cleaned;
+  }
+  return `Webigraph <${cleaned}>`;
+}
 
 function escapeHtml(input: string): string {
   return input
@@ -41,12 +77,37 @@ function formatTimestamp(date: Date): string {
   })} UTC`;
 }
 
+function findFieldValue(fields: FormFieldEntry[], matchers: RegExp[]): string {
+  for (const matcher of matchers) {
+    const hit = fields.find((f) => matcher.test(f.label) && f.value && f.value !== "Not provided");
+    if (hit) return hit.value;
+  }
+  return "";
+}
+
+function buildEmailSubject(payload: FormNotificationPayload): string {
+  const visitorName = findFieldValue(payload.fields, [/^full\s*name$/i, /^name$/i]);
+  const customSubject = findFieldValue(payload.fields, [/^subject$/i, /^topic$/i]);
+
+  if (customSubject && visitorName) {
+    return `[Webigraph] ${customSubject} — ${visitorName}`;
+  }
+  if (customSubject) {
+    return `[Webigraph] ${customSubject}`;
+  }
+  if (visitorName) {
+    return `[Webigraph] ${payload.formName} — ${visitorName}`;
+  }
+  return `[Webigraph] ${payload.formName}`;
+}
+
 function buildTextBody(payload: FormNotificationPayload, formattedTime: string): string {
   const lines = [
-    `NEW WEBSITE FORM SUBMISSION`,
+    `NEW WEBIGRAPH FORM SUBMISSION`,
     `========================================`,
     `Form Name:    ${payload.formName}`,
     `Submitted At: ${formattedTime}`,
+    ...(payload.replyTo ? [`Reply-To:     ${payload.replyTo}`] : []),
     `----------------------------------------`,
     "",
     ...payload.fields.map((f) => `${f.label}:\n${f.value || "Not provided"}\n`),
@@ -56,48 +117,78 @@ function buildTextBody(payload: FormNotificationPayload, formattedTime: string):
   return lines.join("\n");
 }
 
-function buildHtmlBody(payload: FormNotificationPayload, formattedTime: string): string {
+function buildHtmlBody(
+  payload: FormNotificationPayload,
+  formattedTime: string,
+  subject: string
+): string {
+  const visitorName = findFieldValue(payload.fields, [/^full\s*name$/i, /^name$/i]);
+
   const rows = payload.fields
     .map(
       (f) => `
         <tr>
-          <td style="padding:12px 16px;border-bottom:1px solid #E2E8F0;width:180px;vertical-align:top;font-family:Arial,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#1F5885;background:#F8FAFC;">
+          <td style="padding:14px 18px;border-bottom:1px solid #E2E8F0;width:190px;vertical-align:top;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#475569;background:#F8FAFC;">
             ${escapeHtml(f.label)}
           </td>
-          <td style="padding:12px 16px;border-bottom:1px solid #E2E8F0;vertical-align:top;font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#040E23;white-space:pre-wrap;">
+          <td style="padding:14px 18px;border-bottom:1px solid #E2E8F0;vertical-align:top;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.65;color:#0F172A;white-space:pre-wrap;word-break:break-word;">
             ${escapeHtml(f.value || "Not provided")}
           </td>
         </tr>`
     )
     .join("");
 
+  const replyMailto = payload.replyTo
+    ? `mailto:${encodeURIComponent(payload.replyTo)}?subject=${encodeURIComponent(`Re: ${subject}`)}`
+    : "";
+
   return `<!DOCTYPE html>
 <html lang="en">
-  <body style="margin:0;padding:24px;background:#F1F5F9;font-family:Arial,sans-serif;color:#273856;">
-    <div style="max-width:640px;margin:0 auto;background:#FFFFFF;border:1px solid #E2E8F0;">
-      <div style="background:#032241;padding:24px 28px;border-bottom:3px solid #67ABDA;">
-        <p style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#67ABDA;">
-          Webigraph Notification
+  <head>
+    <meta charSet="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${escapeHtml(subject)}</title>
+  </head>
+  <body style="margin:0;padding:28px 16px;background:#070B14;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#0F172A;">
+    <div style="max-width:640px;margin:0 auto;background:#FFFFFF;border-radius:16px;overflow:hidden;border:1px solid #1E293B;">
+      <div style="background:linear-gradient(135deg,#070B14 0%,#0D2440 100%);padding:26px 28px;border-bottom:3px solid #8B5CF6;">
+        <p style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#B794F6;">
+          Webigraph Lead Notification
         </p>
-        <h1 style="margin:0;font-size:20px;font-weight:700;color:#FFFFFF;">
+        <h1 style="margin:0;font-size:21px;font-weight:700;line-height:1.3;color:#F4F2FF;">
           ${escapeHtml(payload.formName)}
         </h1>
       </div>
 
-      <div style="padding:20px 28px;border-bottom:1px solid #E2E8F0;background:#F8FAFC;font-size:13px;color:#273856;">
-        <strong>Submitted:</strong> ${escapeHtml(formattedTime)}
+      <div style="padding:16px 28px;border-bottom:1px solid #E2E8F0;background:#F8FAFC;font-size:13px;color:#334155;">
+        <div><strong>Submitted:</strong> ${escapeHtml(formattedTime)}</div>
+        ${
+          payload.replyTo
+            ? `<div style="margin-top:4px;"><strong>Reply-To:</strong> <a href="mailto:${escapeHtml(payload.replyTo)}" style="color:#6D28D9;text-decoration:none;font-weight:600;">${escapeHtml(payload.replyTo)}</a></div>`
+            : ""
+        }
       </div>
 
-      <table style="width:100%;border-collapse:collapse;">
+      <table role="presentation" style="width:100%;border-collapse:collapse;">
         <tbody>
           ${rows}
         </tbody>
       </table>
 
-      <div style="padding:18px 28px;font-size:12px;color:#64748B;background:#FFFFFF;">
-        Sent automatically from <strong>webigraph.com</strong>.${
+      ${
+        replyMailto
+          ? `<div style="padding:22px 28px 10px;background:#FFFFFF;">
+              <a href="${replyMailto}" style="display:inline-block;padding:11px 22px;background:#8B5CF6;color:#FFFFFF;font-size:13px;font-weight:600;text-decoration:none;border-radius:999px;">
+                Reply to ${escapeHtml(visitorName || payload.replyTo || "Visitor")}
+              </a>
+            </div>`
+          : ""
+      }
+
+      <div style="padding:18px 28px 24px;font-size:12px;line-height:1.6;color:#64748B;background:#FFFFFF;">
+        Sent automatically via Resend from <strong>webigraph.com</strong>.${
           payload.replyTo
-            ? ` Reply directly to this email to respond to <strong>${escapeHtml(payload.replyTo)}</strong>.`
+            ? ` Hit <strong>Reply</strong> in your email client to respond directly to <strong>${escapeHtml(payload.replyTo)}</strong>.`
             : ""
         }
       </div>
@@ -132,7 +223,6 @@ function resolveSmtpCredentials() {
     process.env.GMAIL_APP_PASSWORD?.trim() ||
     "";
   const host = process.env.SMTP_HOST?.trim() || "smtp.gmail.com";
-  // Gmail App Passwords are often copied with spaces (e.g. "abcd efgh ijkl mnop")
   const pass = host.includes("gmail.com") ? rawPass.replace(/\s+/g, "") : rawPass;
   const port = Number(process.env.SMTP_PORT || 465);
   const secure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465;
@@ -142,65 +232,70 @@ function resolveSmtpCredentials() {
 
 /**
  * Returns non-sensitive configuration status for diagnostics.
- * Never exposes API keys, passwords, or usernames.
+ * Never exposes API keys, passwords, or secret tokens.
  */
 export function getEmailProviderStatus(): EmailProviderStatus {
-  const recipient = process.env.FORM_RECIPIENT_EMAIL?.trim() || DEFAULT_RECIPIENT;
+  const recipient = resolveRecipientEmail();
+  const sender = resolveSenderHeader();
+
   if (process.env.RESEND_API_KEY?.trim()) {
-    return { configured: true, provider: "resend", recipient };
+    return { configured: true, provider: "resend", recipient, sender };
   }
   const smtp = resolveSmtpCredentials();
   if (smtp.user && smtp.pass) {
-    return { configured: true, provider: "smtp", recipient };
+    return {
+      configured: true,
+      provider: "smtp",
+      recipient,
+      sender: resolveSenderHeader(smtp.user),
+    };
   }
-  return { configured: false, provider: "none", recipient };
+  return { configured: false, provider: "none", recipient, sender };
 }
 
 /**
  * Sends a formatted form notification email to official.webigraph@gmail.com
- * (or FORM_RECIPIENT_EMAIL if overridden in environment variables).
- *
- * Supports two server-side providers:
- * 1. Resend (when RESEND_API_KEY is set)
- * 2. SMTP / Gmail via Nodemailer (when SMTP_USER/EMAIL_USER and SMTP_PASS/EMAIL_PASS are set)
+ * from hello@webigraph.com using the official Resend SDK (with SMTP fallback).
  */
-export async function sendFormNotificationEmail(payload: FormNotificationPayload): Promise<void> {
-  const recipient = process.env.FORM_RECIPIENT_EMAIL?.trim() || DEFAULT_RECIPIENT;
+export async function sendFormNotificationEmail(
+  payload: FormNotificationPayload
+): Promise<EmailSendResult> {
+  const recipient = resolveRecipientEmail();
   const formattedTime = formatTimestamp(payload.submittedAt);
-  const subject = `[Webigraph] ${payload.formName}`;
+  const subject = buildEmailSubject(payload);
   const text = buildTextBody(payload, formattedTime);
-  const html = buildHtmlBody(payload, formattedTime);
+  const html = buildHtmlBody(payload, formattedTime, subject);
 
   const resendApiKey = process.env.RESEND_API_KEY?.trim();
   if (resendApiKey) {
-    const from = process.env.EMAIL_FROM?.trim() || "Webigraph Forms <onboarding@resend.dev>";
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendApiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
+    const resend = new Resend(stripWrappingQuotes(resendApiKey));
+    const from = resolveSenderHeader(DEFAULT_SENDER_EMAIL);
+
+    const { data, error } = await resend.emails.send(
+      {
         from,
         to: [recipient],
         subject,
         html,
         text,
-        ...(payload.replyTo ? { reply_to: payload.replyTo } : {}),
-      }),
-    });
+        ...(payload.replyTo ? { replyTo: payload.replyTo } : {}),
+      },
+      payload.idempotencyKey ? { idempotencyKey: payload.idempotencyKey } : undefined
+    );
 
-    if (!response.ok) {
-      const errorText = await response.text().catch(() => "Unknown provider error");
-      console.error("Resend email delivery failed:", response.status, errorText);
-      throw new EmailDeliveryError("Email provider rejected the message.");
+    if (error || !data?.id) {
+      console.error("Resend SDK delivery error:", error);
+      throw new EmailDeliveryError(
+        error?.message || "Resend rejected the email delivery request."
+      );
     }
-    return;
+
+    return { provider: "resend", messageId: data.id };
   }
 
   const smtp = resolveSmtpCredentials();
   if (smtp.user && smtp.pass) {
-    const from = process.env.EMAIL_FROM?.trim() || `"Webigraph Forms" <${smtp.user}>`;
+    const from = resolveSenderHeader(smtp.user);
 
     const transporter = nodemailer.createTransport({
       host: smtp.host,
@@ -216,7 +311,7 @@ export async function sendFormNotificationEmail(payload: FormNotificationPayload
     });
 
     try {
-      await transporter.sendMail({
+      const info = await transporter.sendMail({
         from,
         to: recipient,
         subject,
@@ -224,14 +319,14 @@ export async function sendFormNotificationEmail(payload: FormNotificationPayload
         html,
         ...(payload.replyTo ? { replyTo: payload.replyTo } : {}),
       });
+      return { provider: "smtp", messageId: info.messageId };
     } catch (err) {
       console.error("SMTP email delivery failed:", err);
       throw new EmailDeliveryError("SMTP server failed to deliver the message.");
     }
-    return;
   }
 
   throw new EmailConfigError(
-    "Email delivery is not configured. Set RESEND_API_KEY or SMTP_USER and SMTP_PASS in your server environment variables."
+    "Email delivery is not configured. Set RESEND_API_KEY, FORM_SENDER_EMAIL, and FORM_RECIPIENT_EMAIL in your server environment variables."
   );
 }

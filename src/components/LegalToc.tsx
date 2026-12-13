@@ -133,7 +133,7 @@ export function LegalToc({
   return (
     <>
       {/* ── MOBILE / TABLET STICKY SECTION JUMP BAR ── */}
-      <div className="sticky top-16 z-30 -mx-6 mb-8 border-y border-neutral-border bg-white/95 backdrop-blur-md md:-mx-12 lg:hidden">
+      <div className="sticky top-[84px] z-30 -mx-6 mb-8 border-y border-white/10 bg-ink/85 backdrop-blur-md md:-mx-12 lg:hidden">
         <div className="px-6 md:px-12">
           <button
             type="button"
@@ -143,14 +143,14 @@ export function LegalToc({
             className="flex w-full items-center justify-between gap-4 py-3.5 text-left"
           >
             <span className="flex min-w-0 items-baseline gap-3">
-              <span className="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-ocean">
+              <span className="font-display text-[14px] font-semibold uppercase tracking-[0.14em] text-lavender">
                 {activeItem?.num}
               </span>
-              <span className="truncate font-display text-sm font-semibold text-brand-midnight">
+              <span className="truncate font-display text-sm font-semibold text-txt">
                 {activeItem?.title}
               </span>
             </span>
-            <span className="flex shrink-0 items-center gap-2 font-display text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-muted">
+            <span className="flex shrink-0 items-center gap-2 font-display text-[14px] font-semibold uppercase tracking-[0.12em] text-txt/60">
               Contents
               <svg
                 width="14"
@@ -170,9 +170,9 @@ export function LegalToc({
           </button>
 
           {/* Thin progress indicator */}
-          <div className="h-[2px] w-full bg-neutral-light">
+          <div className="h-[2px] w-full bg-white/[0.05]">
             <div
-              className="h-full bg-brand-ocean transition-[width] duration-300"
+              className="h-full bg-violet transition-[width] duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -182,7 +182,7 @@ export function LegalToc({
           <nav
             id="mobile-legal-toc"
             aria-label="Table of contents"
-            className="max-h-[60vh] overflow-y-auto border-t border-neutral-border bg-neutral-off px-6 py-3 md:px-12"
+            className="max-h-[60vh] overflow-y-auto border-t border-white/10 bg-white/[0.03] px-6 py-3 md:px-12"
           >
             <ol className="flex flex-col gap-0.5">
               {items.map((item) => {
@@ -195,13 +195,13 @@ export function LegalToc({
                       onClick={(e) => handleSelect(e, item.id)}
                       className={`flex items-baseline gap-3 border-l-2 py-2.5 pl-3.5 pr-3 text-sm no-underline transition-colors ${
                         isActive
-                          ? "border-brand-ocean bg-white font-semibold text-brand-midnight"
-                          : "border-transparent text-brand-slate hover:border-brand-sky hover:text-brand-ocean"
+                          ? "border-lavender bg-violet/20 font-semibold text-white"
+                          : "border-transparent text-txt/75 hover:border-lavender hover:text-lavender"
                       }`}
                     >
                       <span
-                        className={`font-display text-[11px] font-semibold tracking-wider ${
-                          isActive ? "text-brand-ocean" : "text-brand-steel"
+                        className={`font-display text-[14px] font-semibold tracking-wider ${
+                          isActive ? "text-lavender" : "text-lavender"
                         }`}
                       >
                         {item.num}
@@ -220,22 +220,22 @@ export function LegalToc({
       <aside className="hidden lg:sticky lg:top-28 lg:col-span-4 lg:block">
         <nav
           aria-label="Table of contents"
-          className="border border-neutral-border bg-neutral-off"
+          className="border border-white/10 bg-white/[0.03]"
         >
           {/* Header + Progress Bar */}
-          <div className="border-b border-neutral-border px-6 py-4">
+          <div className="border-b border-white/10 px-6 py-4">
             <div className="flex items-center justify-between">
-              <p className="font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-ocean">
+              <p className="font-display text-[14px] font-semibold uppercase tracking-[0.16em] text-lavender">
                 On This Page
               </p>
-              <span className="font-display text-[11px] font-medium tracking-wider text-neutral-muted">
+              <span className="font-display text-[14px] font-medium tracking-wider text-txt/60">
                 {String(activeIndex + 1).padStart(2, "0")} /{" "}
                 {String(items.length).padStart(2, "0")}
               </span>
             </div>
-            <div className="mt-3 h-[2px] w-full bg-neutral-border">
+            <div className="mt-3 h-[2px] w-full bg-white/10">
               <div
-                className="h-full bg-brand-ocean transition-[width] duration-300"
+                className="h-full bg-violet transition-[width] duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -250,17 +250,17 @@ export function LegalToc({
                     href={`#${item.id}`}
                     aria-current={isActive ? "location" : undefined}
                     onClick={(e) => handleSelect(e, item.id)}
-                    className={`group flex items-baseline gap-3 border-l-2 py-2.5 pl-3.5 pr-3 text-[13.5px] leading-snug no-underline transition-all duration-200 ${
+                    className={`group flex items-baseline gap-3 border-l-2 py-2.5 pl-3.5 pr-3 text-[14px] leading-snug no-underline transition-all duration-200 ${
                       isActive
-                        ? "border-brand-ocean bg-white font-semibold text-brand-midnight shadow-subtle"
-                        : "border-transparent text-brand-slate hover:border-brand-sky hover:bg-white/60 hover:text-brand-midnight"
+                        ? "border-lavender bg-violet/20 font-semibold text-white"
+                        : "border-transparent text-txt/75 hover:border-lavender hover:bg-white/10 hover:text-txt"
                     }`}
                   >
                     <span
-                      className={`font-display text-[11px] font-semibold tracking-wider transition-colors ${
+                      className={`font-display text-[14px] font-semibold tracking-wider transition-colors ${
                         isActive
-                          ? "text-brand-ocean"
-                          : "text-brand-steel group-hover:text-brand-ocean"
+                          ? "text-lavender"
+                          : "text-lavender group-hover:text-lavender"
                       }`}
                     >
                       {item.num}
@@ -273,8 +273,8 @@ export function LegalToc({
           </ol>
         </nav>
 
-        <div className="mt-6 border border-neutral-border bg-white p-5">
-          <p className="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-muted">
+        <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+          <p className="font-display text-[14px] font-semibold uppercase tracking-[0.14em] text-txt/60">
             Related Document
           </p>
           <Link href={siblingLink.href} className="link-arrow mt-2">

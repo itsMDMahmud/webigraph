@@ -1,44 +1,108 @@
 import posts from "./blog-posts.json";
 
+export type BlogCategory =
+  | "Next.js & React"
+  | "UI/UX & Design"
+  | "SEO & Performance"
+  | "SaaS & Web Apps";
+
 export type BlogPost = {
   id: number;
+  slug: string;
   title: string;
-  /** HTML body of the article. Edit in blog-posts.json. */
+  seoTitle: string;
+  metaDescription: string;
+  excerpt: string;
+  category: BlogCategory;
+  readingTime: string;
+  keywords: string[];
+  /** HTML body of the article using semantic h2/h3 headings. */
   content: string;
   imageUrl?: string;
+  imageAlt?: string;
   createdAt: string;
+  updatedAt: string;
+  relatedIds: number[];
 };
 
-/** All posts, newest first. Content lives in `blog-posts.json`. */
+export const BLOG_CATEGORIES: readonly ("All posts" | BlogCategory)[] = [
+  "All posts",
+  "Next.js & React",
+  "UI/UX & Design",
+  "SEO & Performance",
+  "SaaS & Web Apps",
+];
+
+/** All curated posts, ordered newest first (by updatedAt then createdAt). */
 export const blogPosts: BlogPost[] = [...(posts as BlogPost[])].sort(
-  (a, b) => b.createdAt.localeCompare(a.createdAt) || b.id - a.id
+  (a, b) =>
+    (b.createdAt ?? "").localeCompare(a.createdAt ?? "") ||
+    (b.updatedAt ?? "").localeCompare(a.updatedAt ?? "") ||
+    b.id - a.id
 );
 
 export const createSlug = (title: string) =>
-  title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "");
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)+/g, "");
 
-/** URL path segment for a post, e.g. "1-the-future-of-headless-architecture-in-2026". */
-export const getPostSlug = (post: Pick<BlogPost, "id" | "title">) =>
-  `${post.id}-${createSlug(post.title)}`;
+/** Canonical URL path segment for a post. */
+export const getPostSlug = (post: Pick<BlogPost, "id" | "title" | "slug">) =>
+  post.slug || `${post.id}-${createSlug(post.title)}`;
 
-export const getPostHref = (post: Pick<BlogPost, "id" | "title">) =>
+export const getPostHref = (post: Pick<BlogPost, "id" | "title" | "slug">) =>
   `/blog/${getPostSlug(post)}`;
 
-/** Resolves a post from its URL slug (the numeric id prefix is what matters). */
+/** Resolves a post by exact slug first, falling back to its numeric ID prefix. */
 export const getPostBySlug = (slug: string): BlogPost | undefined => {
-  const id = Number(slug.split("-")[0]);
+  const exact = blogPosts.find((p) => p.slug === slug);
+  if (exact) return exact;
+  const idPart = slug.split("-")[0];
+  if (!/^\d+$/.test(idPart)) return undefined;
+  const id = Number(idPart);
   return blogPosts.find((p) => p.id === id);
 };
 
+export const getRelatedPosts = (post: BlogPost, limit = 3): BlogPost[] => {
+  const explicit = post.relatedIds
+    .map((id) => blogPosts.find((p) => p.id === id))
+    .filter((p): p is BlogPost => p !== undefined && p.id !== post.id);
+  if (explicit.length >= limit) return explicit.slice(0, limit);
 
-/** Plain-text preview of a post's HTML body (used on cards). */
-export const getExcerpt = (post: Pick<BlogPost, "content">, maxLength = 180) => {
+  const sameCategory = blogPosts.filter(
+    (p) => p.id !== post.id && !explicit.some((e) => e.id === p.id) && p.category === post.category
+  );
+  const others = blogPosts.filter(
+    (p) =>
+      p.id !== post.id &&
+      !explicit.some((e) => e.id === p.id) &&
+      !sameCategory.some((s) => s.id === p.id)
+  );
+  return [...explicit, ...sameCategory, ...others].slice(0, limit);
+};
+
+/** Plain-text preview of a post (prefers explicit excerpt, falls back to stripped HTML). */
+export const getExcerpt = (
+  post: Pick<BlogPost, "content"> & { excerpt?: string },
+  maxLength = 175
+) => {
+  if (post.excerpt) {
+    return post.excerpt.length > maxLength
+      ? `${post.excerpt.slice(0, maxLength).trimEnd()}…`
+      : post.excerpt;
+  }
   const text = post.content.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   return text.length > maxLength ? `${text.slice(0, maxLength).trimEnd()}…` : text;
 };
 
 export const formatPostDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  new Date(iso).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 
 /** Fallback cover when a post has no image. */
 export const DEFAULT_POST_IMAGE =

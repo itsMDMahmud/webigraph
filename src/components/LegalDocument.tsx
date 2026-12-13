@@ -25,35 +25,35 @@ export function LegalDocument({
   siblingLink: { label: string; href: string };
 }) {
   return (
-    <main className="bg-white pb-24 md:pb-32">
+    <main className="bg-transparent pb-24 md:pb-32">
       {/* ── EDITORIAL MASTHEAD ── */}
-      <section className="border-b border-neutral-border bg-white pt-36 pb-14 md:pt-44 md:pb-16">
+      <section className="border-b border-white/10 bg-transparent pt-40 pb-14 md:pt-48 md:pb-16">
         <div className="container-wide">
           <span className="eyebrow mb-6">Legal</span>
           <h1 className="h1-text max-w-3xl">{title}</h1>
           <p className="body-lg mt-6 max-w-2xl">{summary}</p>
 
-          <dl className="mt-10 grid max-w-3xl grid-cols-1 border-t border-neutral-border pt-6 text-sm sm:grid-cols-3 sm:gap-8">
+          <dl className="mt-10 grid max-w-3xl grid-cols-1 border-t border-white/10 pt-6 text-sm sm:grid-cols-3 sm:gap-8">
             <div className="py-2 sm:py-0">
-              <dt className="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-muted">
+              <dt className="font-display text-[14px] font-semibold uppercase tracking-[0.14em] text-txt/60">
                 Last Updated
               </dt>
-              <dd className="mt-1 font-medium text-brand-midnight">{lastUpdated}</dd>
+              <dd className="mt-1 font-medium text-txt">{lastUpdated}</dd>
             </div>
             <div className="py-2 sm:py-0">
-              <dt className="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-muted">
+              <dt className="font-display text-[14px] font-semibold uppercase tracking-[0.14em] text-txt/60">
                 Applies To
               </dt>
-              <dd className="mt-1 font-medium text-brand-midnight">webigraph.com</dd>
+              <dd className="mt-1 font-medium text-txt">webigraph.com</dd>
             </div>
             <div className="py-2 sm:py-0">
-              <dt className="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-muted">
+              <dt className="font-display text-[14px] font-semibold uppercase tracking-[0.14em] text-txt/60">
                 Contact
               </dt>
               <dd className="mt-1">
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="font-medium text-brand-ocean no-underline hover:underline"
+                  className="font-medium text-lavender no-underline hover:underline"
                 >
                   {CONTACT_EMAIL}
                 </a>
@@ -78,14 +78,14 @@ export function LegalDocument({
 
             {/* Legal Sections */}
             <div className="lg:col-span-8">
-              <div className="mb-12 border-l-2 border-brand-ocean bg-neutral-off px-6 py-4 text-sm leading-relaxed text-brand-slate">
-                <strong className="font-semibold text-brand-midnight">Notice:</strong> Bracketed
-                fields (such as <code className="bg-neutral-light px-1.5 py-0.5 text-xs text-brand-ocean">[Legal Entity Name]</code>) indicate
+              <div className="mb-12 border-l-2 border-lavender bg-white/[0.03] px-6 py-4 text-sm leading-relaxed text-txt/75">
+                <strong className="font-semibold text-txt">Notice:</strong> Bracketed
+                fields (such as <code className="bg-white/[0.05] px-1.5 py-0.5 text-[14px] text-lavender">[Legal Entity Name]</code>) indicate
                 business-specific details to be confirmed with qualified legal counsel prior to
                 formal publication.
               </div>
 
-              <div className="divide-y divide-neutral-border border-t border-neutral-border">
+              <div className="divide-y divide-white/10 border-t border-white/10">
                 {sections.map((s) => (
                   <article
                     key={s.id}
@@ -93,14 +93,14 @@ export function LegalDocument({
                     className="scroll-mt-36 py-10 first:pt-8 md:py-12 lg:scroll-mt-28"
                   >
                     <div className="mb-4 flex items-baseline gap-4">
-                      <span className="font-display text-xs font-semibold tracking-[0.16em] text-brand-steel">
+                      <span className="font-display text-[14px] font-semibold tracking-[0.16em] text-lavender">
                         {s.num}
                       </span>
-                      <h2 className="font-display text-[clamp(22px,2.2vw,28px)] font-bold tracking-[-0.025em] text-brand-midnight">
+                      <h2 className="font-display text-[clamp(22px,2.2vw,28px)] font-bold tracking-[-0.025em] text-txt">
                         {s.title}
                       </h2>
                     </div>
-                    <div className="space-y-4 text-[16px] leading-[1.8] text-brand-slate sm:pl-10">
+                    <div className="space-y-4 text-[16px] leading-[1.8] text-txt/75 sm:pl-10">
                       {s.content}
                     </div>
                   </article>
@@ -108,16 +108,16 @@ export function LegalDocument({
               </div>
 
               {/* Questions Band */}
-              <div className="mt-12 flex flex-col items-start justify-between gap-6 border border-brand-slate/30 bg-brand-navy p-8 md:flex-row md:items-center md:p-10">
+              <div className="mt-12 flex flex-col items-start justify-between gap-6 border border-white/10 bg-surface p-8 md:flex-row md:items-center md:p-10">
                 <div>
                   <h2 className="font-display text-xl font-bold tracking-tight text-white">
                     Questions about this document?
                   </h2>
-                  <p className="mt-1.5 text-sm text-white/70">
+                  <p className="mt-1.5 text-sm text-txt/70">
                     Reach our team directly at{" "}
                     <a
                       href={`mailto:${CONTACT_EMAIL}`}
-                      className="text-brand-sky underline underline-offset-4"
+                      className="text-lavender underline underline-offset-4"
                     >
                       {CONTACT_EMAIL}
                     </a>

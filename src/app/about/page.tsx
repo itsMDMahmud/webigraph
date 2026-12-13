@@ -42,17 +42,17 @@ function HeroVisual() {
       className="ml-auto grid aspect-square w-full max-w-[260px] grid-cols-2 gap-2"
       aria-hidden="true"
     >
-      <div className="bg-brand-ocean" />
-      <div className="bg-brand-sky" />
-      <div className="bg-brand-steel" />
-      <div className="border border-neutral-border bg-neutral-off" />
+      <div className="bg-violet" />
+      <div className="bg-lavender" />
+      <div className="bg-violet/70" />
+      <div className="border border-white/10 bg-white/[0.03]" />
     </div>
   );
 }
 
 export default function AboutPage() {
   return (
-    <main className="bg-white">
+    <main className="bg-transparent">
       <PageHero
         eyebrow="About Webigraph"
         title={
@@ -66,16 +66,16 @@ export default function AboutPage() {
       />
 
       {/* ── HAIRLINE STATS LEDGER ── */}
-      <section className="border-b border-neutral-border bg-neutral-off">
+      <section className="border-b border-white/10 bg-white/[0.03]">
         <div className="container-wide">
-          <div className="grid grid-cols-2 divide-y divide-neutral-border md:grid-cols-4 md:divide-x md:divide-y-0">
+          <div className="grid grid-cols-2 divide-y divide-white/10 md:grid-cols-4 md:divide-x md:divide-y-0">
             {STATS.map((s, i) => (
               <Reveal key={s.label} delay={i * 0.06}>
                 <div className="py-10 md:px-8 md:first:pl-0 md:last:pr-0">
-                  <div className="font-display text-[clamp(34px,4vw,54px)] font-bold leading-none tracking-[-0.03em] text-brand-midnight">
+                  <div className="font-display text-[clamp(34px,4vw,54px)] font-bold leading-none tracking-[-0.03em] text-txt">
                     {s.value}
                   </div>
-                  <div className="mt-2.5 text-xs font-medium uppercase tracking-[0.12em] text-neutral-muted">
+                  <div className="mt-2.5 text-[14px] font-medium uppercase tracking-[0.12em] text-txt/60">
                     {s.label}
                   </div>
                 </div>
@@ -86,7 +86,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── PHILOSOPHY (Sticky Narrative + Hairline-Ruled Values) ── */}
-      <section className="section bg-white">
+      <section className="section bg-transparent">
         <div className="container-wide">
           <div className="grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
             <Reveal className="lg:sticky lg:top-32 lg:col-span-5">
@@ -103,18 +103,18 @@ export default function AboutPage() {
               </p>
             </Reveal>
 
-            <div className="border-t border-neutral-border lg:col-span-7">
+            <div className="border-t border-white/10 lg:col-span-7">
               {VALUES.map((v, i) => (
                 <Reveal key={v.num} delay={i * 0.08}>
-                  <div className="grid gap-4 border-b border-neutral-border py-10 sm:grid-cols-[72px_1fr]">
-                    <span className="font-display text-sm font-semibold tracking-[0.14em] text-brand-steel">
+                  <div className="grid gap-4 border-b border-white/10 py-10 sm:grid-cols-[72px_1fr]">
+                    <span className="font-display text-sm font-semibold tracking-[0.14em] text-lavender">
                       {v.num}
                     </span>
                     <div>
-                      <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-brand-midnight">
+                      <h3 className="font-display text-xl font-semibold tracking-[-0.02em] text-txt">
                         {v.title}
                       </h3>
-                      <p className="mt-3 text-[15.5px] leading-relaxed text-brand-slate">
+                      <p className="mt-3 text-[15.5px] leading-relaxed text-txt/75">
                         {v.desc}
                       </p>
                     </div>
@@ -127,7 +127,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── TEAM DIRECTORY (Structured Architectural Grid) ── */}
-      <section className="section border-t border-neutral-border bg-neutral-light">
+      <section className="section border-t border-white/10 bg-white/[0.05]">
         <div className="container-wide">
           <SectionHeading
             eyebrow="The Team"
@@ -138,21 +138,21 @@ export default function AboutPage() {
               </>
             }
           />
-          <div className="mt-14 grid grid-cols-1 border-l border-t border-neutral-border sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid grid-cols-1 border-l border-t border-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {TEAM.map((m, i) => (
               <Reveal key={m.name} delay={i * 0.06}>
-                <div className="flex h-full flex-col justify-between gap-10 border-b border-r border-neutral-border bg-white p-8 transition-colors hover:bg-neutral-off">
+                <div className="flex h-full flex-col justify-between gap-10 border-b border-r border-white/10 bg-transparent p-8 transition-colors hover:bg-white/[0.03]">
                   <div
-                    className="flex h-12 w-12 items-center justify-center bg-brand-navy font-display text-sm font-bold tracking-wider text-brand-sky"
+                    className="flex h-12 w-12 items-center justify-center bg-surface font-display text-sm font-bold tracking-wider text-lavender"
                     aria-hidden="true"
                   >
                     {m.init}
                   </div>
                   <div>
-                    <div className="font-display text-lg font-semibold text-brand-midnight">
+                    <div className="font-display text-lg font-semibold text-txt">
                       {m.name}
                     </div>
-                    <div className="mt-1 text-sm text-neutral-muted">{m.role}</div>
+                    <div className="mt-1 text-sm text-txt/60">{m.role}</div>
                   </div>
                 </div>
               </Reveal>

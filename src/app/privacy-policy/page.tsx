@@ -22,7 +22,7 @@ const SECTIONS: LegalSection[] = [
       <>
         <p>
           This Privacy Policy explains how <strong>Webigraph</strong> (
-          <code className="bg-neutral-light px-1.5 py-0.5 text-xs text-brand-ocean">
+          <code className="bg-white/[0.05] px-1.5 py-0.5 text-[14px] text-lavender">
             [Legal Entity Name, e.g., Webigraph LLC]
           </code>
           , &ldquo;Webigraph,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;)
@@ -52,7 +52,7 @@ const SECTIONS: LegalSection[] = [
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong>Information You Voluntarily Provide:</strong> When you contact us via email at{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-ocean underline">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-lavender underline">
               {CONTACT_EMAIL}
             </a>{" "}
             or through our contact form, you may provide your full name, email address, company
@@ -108,7 +108,7 @@ const SECTIONS: LegalSection[] = [
         </p>
         <p>
           If Webigraph introduces optional analytics or performance measurement tools in the future{" "}
-          <code className="bg-neutral-light px-1.5 py-0.5 text-xs text-brand-ocean">
+          <code className="bg-white/[0.05] px-1.5 py-0.5 text-[14px] text-lavender">
             [Specify Analytics Provider, if any, or confirm none]
           </code>
           , this Privacy Policy will be updated accordingly, and any required consent mechanisms
@@ -134,16 +134,16 @@ const SECTIONS: LegalSection[] = [
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong>Website Hosting &amp; CDN Providers:</strong>{" "}
-            <code className="bg-neutral-light px-1.5 py-0.5 text-xs text-brand-ocean">
+            <code className="bg-white/[0.05] px-1.5 py-0.5 text-[14px] text-lavender">
               [Hosting Provider Name, e.g., Vercel / Netlify / AWS]
             </code>{" "}
             to serve static assets and maintain availability.
           </li>
           <li>
             <strong>Email &amp; Form Processing:</strong> Your email provider (when using our{" "}
-            <code className="bg-neutral-light px-1.5 py-0.5 text-xs text-brand-ocean">mailto:</code>{" "}
+            <code className="bg-white/[0.05] px-1.5 py-0.5 text-[14px] text-lavender">mailto:</code>{" "}
             contact workflow) or a designated third-party form processor{" "}
-            <code className="bg-neutral-light px-1.5 py-0.5 text-xs text-brand-ocean">
+            <code className="bg-white/[0.05] px-1.5 py-0.5 text-[14px] text-lavender">
               [Form Processor Name, if configured]
             </code>{" "}
             to route project inquiries to our inbox.
@@ -174,7 +174,7 @@ const SECTIONS: LegalSection[] = [
           We retain inquiry and correspondence records only for as long as reasonably necessary to
           respond to your request, maintain business communications, or fulfill legal, accounting,
           or reporting requirements{" "}
-          <code className="bg-neutral-light px-1.5 py-0.5 text-xs text-brand-ocean">
+          <code className="bg-white/[0.05] px-1.5 py-0.5 text-[14px] text-lavender">
             [Specify Standard Retention Period, e.g., 24 months after last contact]
           </code>
           .
@@ -203,7 +203,7 @@ const SECTIONS: LegalSection[] = [
         </ul>
         <p>
           To exercise any of these rights, please email{" "}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-ocean underline">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-lavender underline">
             {CONTACT_EMAIL}
           </a>{" "}
           with sufficient information to verify your identity and describe your request. We will
@@ -244,27 +244,27 @@ const SECTIONS: LegalSection[] = [
           revised &ldquo;Last Updated&rdquo; date.
         </p>
         <p>If you have questions or privacy requests, please contact us at:</p>
-        <div className="border border-neutral-border bg-neutral-off p-5 text-sm leading-relaxed">
-          <p className="font-display font-semibold text-brand-midnight">Webigraph</p>
+        <div className="border border-white/10 bg-white/[0.03] p-5 text-sm leading-relaxed">
+          <p className="font-display font-semibold text-txt">Webigraph</p>
           <p>
-            <code className="bg-neutral-light px-1.5 py-0.5 text-xs text-brand-ocean">
+            <code className="bg-white/[0.05] px-1.5 py-0.5 text-[14px] text-lavender">
               [Legal Entity Name]
             </code>
           </p>
           <p>
             Attn:{" "}
-            <code className="bg-neutral-light px-1.5 py-0.5 text-xs text-brand-ocean">
+            <code className="bg-white/[0.05] px-1.5 py-0.5 text-[14px] text-lavender">
               [Privacy Contact / Officer Name]
             </code>
           </p>
           <p>
-            <code className="bg-neutral-light px-1.5 py-0.5 text-xs text-brand-ocean">
+            <code className="bg-white/[0.05] px-1.5 py-0.5 text-[14px] text-lavender">
               [Registered Street Address, San Francisco, CA, USA]
             </code>
           </p>
           <p className="mt-1">
             Email:{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-ocean underline">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-lavender underline">
               {CONTACT_EMAIL}
             </a>
           </p>

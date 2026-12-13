@@ -82,18 +82,18 @@ const TECH = [
 function HeroVisual() {
   return (
     <div
-      className="grid grid-cols-2 border-l border-t border-neutral-border"
+      className="grid grid-cols-2 border-l border-t border-white/10"
       aria-hidden="true"
     >
       {SERVICES.map((s) => (
         <div
           key={s.num}
-          className="flex flex-col justify-between border-b border-r border-neutral-border bg-neutral-off p-5"
+          className="flex flex-col justify-between border-b border-r border-white/10 bg-white/[0.03] p-5"
         >
-          <span className="font-display text-xs font-semibold tracking-[0.14em] text-brand-steel">
+          <span className="font-display text-[14px] font-semibold tracking-[0.14em] text-lavender">
             {s.num}
           </span>
-          <span className="mt-6 font-display text-sm font-semibold text-brand-midnight">
+          <span className="mt-6 font-display text-sm font-semibold text-txt">
             {s.name}
           </span>
         </div>
@@ -104,7 +104,7 @@ function HeroVisual() {
 
 export default function ServicesPage() {
   return (
-    <main className="bg-white">
+    <main className="bg-transparent">
       <PageHero
         eyebrow="Our Services"
         title={
@@ -118,18 +118,18 @@ export default function ServicesPage() {
       />
 
       {/* ── ARCHITECTURAL SERVICE ROWS ── */}
-      <section className="bg-white">
+      <section className="bg-transparent">
         <div className="container-wide">
           {SERVICES.map((s, i) => {
             const a = BLUE_ACCENTS[s.accent];
             const isAlt = i % 2 === 1;
             return (
               <Reveal key={s.name}>
-                <article className="grid border-b border-neutral-border py-14 md:py-20 lg:grid-cols-12 lg:gap-12">
+                <article className="grid border-b border-white/10 py-14 md:py-20 lg:grid-cols-12 lg:gap-12">
                   {/* Left: Index + Title + Tags + CTA */}
                   <div
                     className={`flex flex-col justify-between gap-6 lg:col-span-5 ${
-                      isAlt ? "lg:order-2 lg:border-l lg:border-neutral-border lg:pl-12" : "lg:border-r lg:border-neutral-border lg:pr-12"
+                      isAlt ? "lg:order-2 lg:border-l lg:border-white/10 lg:pl-12" : "lg:border-r lg:border-white/10 lg:pr-12"
                     }`}
                   >
                     <div>
@@ -139,11 +139,11 @@ export default function ServicesPage() {
                         >
                           <Icon name={s.icon} size={20} />
                         </span>
-                        <span className="font-display text-xs font-semibold tracking-[0.16em] text-neutral-muted">
+                        <span className="font-display text-[14px] font-semibold tracking-[0.16em] text-txt/60">
                           {s.num}
                         </span>
                       </div>
-                      <h2 className="font-display text-[clamp(26px,2.8vw,36px)] font-bold tracking-[-0.03em] text-brand-midnight">
+                      <h2 className="font-display text-[clamp(26px,2.8vw,36px)] font-bold tracking-[-0.03em] text-txt">
                         {s.name}
                       </h2>
                       <ul
@@ -173,14 +173,14 @@ export default function ServicesPage() {
                     }`}
                   >
                     <p className="body-lg">{s.desc}</p>
-                    <ul className="grid border-t border-neutral-border sm:grid-cols-2">
+                    <ul className="grid border-t border-white/10 sm:grid-cols-2">
                       {s.bullets.map((b) => (
                         <li
                           key={b}
-                          className="flex items-start gap-3 border-b border-neutral-border py-4 pr-4 text-[14.5px] leading-snug text-brand-slate"
+                          className="flex items-start gap-3 border-b border-white/10 py-4 pr-4 text-[14.5px] leading-snug text-txt/75"
                         >
                           <span
-                            className="mt-2 h-1.5 w-1.5 shrink-0 bg-brand-ocean"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 bg-violet"
                             aria-hidden="true"
                           />
                           {b}
@@ -196,20 +196,20 @@ export default function ServicesPage() {
       </section>
 
       {/* ── TECH STACK MATRIX ── */}
-      <section className="section bg-neutral-off">
+      <section className="section bg-white/[0.03]">
         <div className="container-wide">
           <Reveal>
             <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <span className="eyebrow">Tech Stack</span>
-              <p className="text-sm text-neutral-muted">
+              <p className="text-sm text-txt/60">
                 Production-proven technologies across frontend, cloud, and automation.
               </p>
             </div>
-            <ul className="grid grid-cols-2 border-l border-t border-neutral-border sm:grid-cols-4">
+            <ul className="grid grid-cols-2 border-l border-t border-white/10 sm:grid-cols-4">
               {TECH.map((tech) => (
                 <li
                   key={tech}
-                  className="border-b border-r border-neutral-border bg-white px-5 py-5 font-display text-sm font-semibold text-brand-navy transition-colors hover:bg-neutral-light hover:text-brand-ocean"
+                  className="border-b border-r border-white/10 bg-transparent px-5 py-5 font-display text-sm font-semibold text-txt transition-colors hover:bg-white/[0.05] hover:text-lavender"
                 >
                   {tech}
                 </li>
@@ -223,7 +223,7 @@ export default function ServicesPage() {
       <CtaBanner
         title={
           <>
-            Ready to build <span className="text-brand-sky">with us?</span>
+            Ready to build <span className="text-lavender">with us?</span>
           </>
         }
         text="Tell us about your project and we'll get back to you within 24 hours with a tailored plan."

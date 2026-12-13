@@ -1,36 +1,10 @@
-"use client";
-
-import React, { useRef } from "react";
+import React from "react";
 import Link from "next/link";
-import { motion, useInView } from "framer-motion";
-import { ArrowRight } from "./Icon";
+import { ArrowRight } from "lucide-react";
+import { Reveal } from "./Reveal";
+import { AmbientGlow } from "./AmbientGlow";
 
-/** Subtle editorial fade + slight rise on scroll. Reduced motion handled by <MotionConfig>. */
-export function Reveal({
-  children,
-  delay = 0,
-  y = 16,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  y?: number;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-50px" });
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y }}
-      animate={inView ? { opacity: 1, y: 0 } : undefined}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
+export { Reveal };
 
 export function SectionHeading({
   eyebrow,
@@ -50,15 +24,13 @@ export function SectionHeading({
       {eyebrow && <span className="eyebrow mb-5">{eyebrow}</span>}
       <h2 className="h2-text">{title}</h2>
       {description && (
-        <p className={`body-lg mt-5 ${align === "center" ? "mx-auto" : ""} max-w-xl`}>
-          {description}
-        </p>
+        <p className={`body-lg mt-5 ${align === "center" ? "mx-auto" : ""} max-w-xl`}>{description}</p>
       )}
     </Reveal>
   );
 }
 
-/** Editorial inner-page masthead: crisp white canvas, hairline border, intentional negative space. */
+/** Inner-page masthead on the dark canvas with soft ambient lighting. */
 export function PageHero({
   eyebrow,
   title,
@@ -73,13 +45,11 @@ export function PageHero({
   visual?: React.ReactNode;
 }) {
   return (
-    <section className="border-b border-neutral-border bg-white pt-36 pb-16 md:pt-44 md:pb-20">
-      <div className="container-wide">
-        <div
-          className={`grid items-end gap-12 ${
-            visual ? "lg:grid-cols-[1.2fr_0.8fr]" : ""
-          }`}
-        >
+    <section className="relative overflow-hidden border-b border-white/10 pt-40 pb-16 md:pt-48 md:pb-20">
+      <AmbientGlow className="-right-40 -top-56" size={640} tone="violet" opacity={0.55} />
+      <AmbientGlow className="-left-48 top-24" size={420} tone="navy" opacity={0.9} animate={false} />
+      <div className="container-wide relative">
+        <div className={`grid items-end gap-12 ${visual ? "lg:grid-cols-[1.2fr_0.8fr]" : ""}`}>
           <Reveal>
             <span className="eyebrow mb-6">{eyebrow}</span>
             <h1 className="h1-text max-w-3xl">{title}</h1>
@@ -97,7 +67,7 @@ export function PageHero({
   );
 }
 
-/** Full-width architectural Deep Navy (#032241) CTA band with asymmetric 2-column alignment. */
+/** Closing call-to-action: a glass panel lit from below with violet light. */
 export function CtaBanner({
   eyebrow,
   title,
@@ -112,21 +82,18 @@ export function CtaBanner({
   href?: string;
 }) {
   return (
-    <section className="border-t border-brand-slate/30 bg-brand-navy py-20 md:py-28">
-      <div className="container-wide">
+    <section className="relative py-20 md:py-28">
+      <div className="container-wide relative">
         <Reveal>
-          <div className="grid items-end gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              {eyebrow && <span className="eyebrow-dark mb-6">{eyebrow}</span>}
-              <h2 className="font-display text-[clamp(30px,4vw,52px)] font-bold leading-[1.08] tracking-[-0.03em] text-white">
-                {title}
-              </h2>
-            </div>
-            <div className="flex flex-col items-start gap-7 lg:col-span-5 lg:border-l lg:border-white/12 lg:pl-12">
-              {text && <p className="text-[16.5px] leading-relaxed text-white/75">{text}</p>}
-              <Link href={href} className="btn btn-on-dark btn-lg">
+          <div className="glass glow-bottom relative overflow-hidden px-7 py-16 text-center md:px-16 md:py-24">
+            <AmbientGlow className="-top-64 left-1/2 -translate-x-1/2" size={640} tone="lavender" opacity={0.28} />
+            <div className="relative z-10 mx-auto max-w-3xl">
+              {eyebrow && <span className="eyebrow mb-6">{eyebrow}</span>}
+              <h2 className="h2-text text-[clamp(32px,4.6vw,60px)]">{title}</h2>
+              {text && <p className="body-lg mx-auto mt-5 max-w-xl">{text}</p>}
+              <Link href={href} className="btn btn-primary btn-lg mt-10">
                 {cta}
-                <ArrowRight />
+                <ArrowRight size={18} aria-hidden="true" className="btn-arrow" />
               </Link>
             </div>
           </div>

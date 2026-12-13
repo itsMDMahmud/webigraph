@@ -3,10 +3,10 @@ import { ArrowRight } from "../components/Icon";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-[80vh] items-center bg-white pt-32 pb-20">
+    <main className="flex min-h-[80vh] items-center bg-transparent pt-40 pb-20">
       <div className="container-wide">
-        <div className="max-w-xl border-l-2 border-brand-ocean pl-8">
-          <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-brand-steel">
+        <div className="max-w-xl border-l-2 border-lavender pl-8">
+          <p className="font-display text-[14px] font-semibold uppercase tracking-[0.18em] text-lavender">
             Error 404
           </p>
           <h1 className="h1-text mt-4">Page not found</h1>

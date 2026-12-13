@@ -18,7 +18,7 @@ export default function PortfolioPage() {
   const rest = filtered.slice(1);
 
   return (
-    <main className="bg-white">
+    <main className="bg-transparent">
       <PageHero
         eyebrow="Our Work"
         title={
@@ -31,7 +31,7 @@ export default function PortfolioPage() {
         <div
           role="group"
           aria-label="Filter projects by category"
-          className="flex flex-wrap gap-7 border-b border-neutral-border"
+          className="flex flex-wrap gap-7 border-b border-white/10"
         >
           {FILTERS.map((f) => (
             <button
@@ -47,7 +47,7 @@ export default function PortfolioPage() {
         </div>
       </PageHero>
 
-      <section className="section bg-neutral-off" aria-live="polite">
+      <section className="section bg-white/[0.03]" aria-live="polite">
         <div className="container-wide">
           {filtered.length === 0 ? (
             <div className="panel px-6 py-20 text-center">
@@ -74,12 +74,12 @@ export default function PortfolioPage() {
               {/* ── FEATURED ARCHITECTURAL SPLIT ── */}
               {featured && (
                 <Reveal key={featured.id}>
-                  <article className="group grid border border-neutral-border bg-white transition-colors hover:border-brand-steel lg:grid-cols-12">
+                  <article className="group grid border border-white/10 bg-transparent transition-colors hover:border-lavender/50 lg:grid-cols-12">
                     <button
                       type="button"
                       onClick={() => setSelected(featured)}
                       aria-label={`View details: ${featured.title}`}
-                      className="relative block aspect-[16/10] w-full overflow-hidden border-b border-neutral-border bg-neutral-light text-left lg:col-span-7 lg:aspect-auto lg:min-h-[440px] lg:border-b-0 lg:border-r"
+                      className="relative block aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-white/[0.05] text-left lg:col-span-7 lg:aspect-auto lg:min-h-[440px] lg:border-b-0 lg:border-r"
                     >
                       <Image
                         src={featured.img}
@@ -93,27 +93,27 @@ export default function PortfolioPage() {
 
                     <div className="flex flex-col justify-between gap-8 p-8 md:p-12 lg:col-span-5">
                       <div>
-                        <div className="mb-6 flex items-center justify-between border-b border-neutral-border pb-4">
+                        <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
                           <span className="meta-tag">{featured.tag}</span>
-                          <span className="font-display text-xs font-medium tracking-wider text-neutral-muted">
+                          <span className="font-display text-[14px] font-medium tracking-wider text-txt/60">
                             {featured.year}
                           </span>
                         </div>
-                        <h2 className="font-display text-[clamp(26px,2.8vw,36px)] font-bold leading-tight tracking-[-0.03em] text-brand-midnight">
+                        <h2 className="font-display text-[clamp(26px,2.8vw,36px)] font-bold leading-tight tracking-[-0.03em] text-txt">
                           {featured.title}
                         </h2>
                         <p className="body-text mt-4">{featured.desc}</p>
                       </div>
 
                       <div>
-                        <ul className="mb-8 border-t border-neutral-border">
+                        <ul className="mb-8 border-t border-white/10">
                           {featured.metrics?.map((m) => (
                             <li
                               key={m}
-                              className="flex items-center gap-3 border-b border-neutral-border py-3 text-[14px] font-medium text-brand-navy"
+                              className="flex items-center gap-3 border-b border-white/10 py-3 text-[14px] font-medium text-txt"
                             >
                               <span
-                                className="h-1.5 w-1.5 shrink-0 bg-brand-ocean"
+                                className="h-1.5 w-1.5 shrink-0 bg-violet"
                                 aria-hidden="true"
                               />
                               {m}
@@ -144,7 +144,7 @@ export default function PortfolioPage() {
                         onClick={() => setSelected(p)}
                         className="panel panel-hover group flex h-full w-full flex-col overflow-hidden text-left"
                       >
-                        <span className="relative block aspect-[16/10] w-full overflow-hidden border-b border-neutral-border bg-neutral-light">
+                        <span className="relative block aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-white/[0.05]">
                           <Image
                             src={p.img}
                             alt={p.title}
@@ -153,18 +153,18 @@ export default function PortfolioPage() {
                             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                           />
                         </span>
-                        <span className="flex flex-1 flex-col justify-between bg-white p-7 md:p-8">
+                        <span className="flex flex-1 flex-col justify-between bg-transparent p-7 md:p-8">
                           <span>
                             <span className="mb-4 flex items-center justify-between">
                               <span className="meta-tag">{p.tag}</span>
-                              <span className="font-display text-xs text-neutral-muted">
+                              <span className="font-display text-[14px] text-txt/60">
                                 {p.year}
                               </span>
                             </span>
-                            <span className="block font-display text-2xl font-bold tracking-[-0.025em] text-brand-midnight">
+                            <span className="block font-display text-2xl font-bold tracking-[-0.025em] text-txt">
                               {p.title}
                             </span>
-                            <span className="mt-3 block text-[15px] leading-relaxed text-brand-slate">
+                            <span className="mt-3 block text-[15px] leading-relaxed text-txt/75">
                               {p.desc}
                             </span>
                           </span>

@@ -3,9 +3,11 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight, Search } from "lucide-react";
 import { Reveal, PageHero } from "../../components/ui";
-import { Icon, ArrowRight } from "../../components/Icon";
+import { GlassCard } from "../../components/GlassCard";
 import {
+  BLOG_CATEGORIES,
   blogPosts as blogs,
   getPostHref,
   getExcerpt,
@@ -14,56 +16,29 @@ import {
   type BlogPost,
 } from "../../data/blog";
 
-const CATEGORIES = ["All posts", "Design", "Development", "SaaS", "Engineering"];
-
-function matchesCategory(blog: BlogPost, category: string) {
-  if (category === "All posts") return true;
-  const text = (blog.title + " " + blog.content).toLowerCase();
-  const has = (...words: string[]) => words.some((w) => text.includes(w));
-
-  if (category === "Design") return has("design", "ui", "ux", "psychology");
-  if (category === "Development")
-    return has("next.js", "rust", "javascript", "coding", "development", "css", "html");
-  if (category === "SaaS")
-    return has("saas", "microservices", "architecture", "event-driven", "backend");
-  if (category === "Engineering")
-    return has(
-      "security",
-      "scaling",
-      "jwt",
-      "monorepo",
-      "engineering",
-      "edge",
-      "database",
-      "sqlite"
-    );
-  return false;
-}
-
 type CardVariant = "grid" | "featured" | "compact";
 
 function PostCard({
   blog,
   variant,
-  label,
 }: {
   blog: BlogPost;
   variant: CardVariant;
-  label: string;
 }) {
   const image = (
     <Image
       src={blog.imageUrl || DEFAULT_POST_IMAGE}
-      alt=""
+      alt={blog.imageAlt || blog.title}
       fill
+      loading={variant === "featured" ? "eager" : "lazy"}
       sizes={
         variant === "featured"
           ? "(min-width: 1024px) 680px, 100vw"
           : variant === "compact"
-          ? "180px"
+          ? "(min-width: 640px) 180px, 100vw"
           : "(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw"
       }
-      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
     />
   );
 
@@ -71,27 +46,27 @@ function PostCard({
     return (
       <Link
         href={getPostHref(blog)}
-        className="group grid flex-1 items-stretch border-b border-neutral-border bg-white py-6 no-underline transition-colors first:pt-0 last:border-b-0 sm:grid-cols-[164px_1fr] sm:gap-6"
+        className="group grid flex-1 items-stretch border-b border-white/10 py-6 no-underline transition-colors first:pt-0 last:border-b-0 sm:grid-cols-[172px_1fr] sm:gap-6"
       >
-        <span className="relative mb-4 block aspect-[16/10] overflow-hidden border border-neutral-border bg-neutral-light sm:mb-0 sm:aspect-auto sm:min-h-[124px]">
+        <span className="relative mb-4 block aspect-[16/10] overflow-hidden rounded-2xl border border-white/12 bg-white/[0.05] sm:mb-0 sm:aspect-auto sm:min-h-[128px]">
           {image}
         </span>
         <span className="flex flex-col justify-between">
           <span>
-            <span className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-steel">
-              <span>{label}</span>
-              <span className="text-neutral-muted">·</span>
-              <span className="text-neutral-muted">{formatPostDate(blog.createdAt)}</span>
+            <span className="flex flex-wrap items-center gap-2 text-[14px] font-medium text-lavender">
+              <span>{blog.category}</span>
+              <span className="text-txt/45">·</span>
+              <span className="text-txt/60">{blog.readingTime}</span>
             </span>
-            <span className="mt-2 block font-display text-lg font-semibold leading-snug tracking-[-0.02em] text-brand-midnight transition-colors group-hover:text-brand-ocean">
+            <h3 className="mt-2 font-display text-[19px] font-semibold leading-snug tracking-[-0.02em] text-txt transition-colors group-hover:text-lavender">
               {blog.title}
-            </span>
-            <span className="mt-1.5 line-clamp-2 text-[14px] leading-relaxed text-brand-slate">
-              {getExcerpt(blog)}
-            </span>
+            </h3>
+            <p className="mt-1.5 line-clamp-2 text-[14.5px] leading-relaxed text-txt/72">
+              {getExcerpt(blog, 145)}
+            </p>
           </span>
-          <span className="link-arrow mt-3 text-xs">
-            Read More <ArrowRight size={14} />
+          <span className="link-arrow mt-3 text-[14px]">
+            Read Article <ArrowRight size={15} className="btn-arrow" aria-hidden="true" />
           </span>
         </span>
       </Link>
@@ -100,68 +75,85 @@ function PostCard({
 
   const big = variant === "featured";
   return (
-    <Link
-      href={getPostHref(blog)}
-      className="panel panel-hover group flex h-full flex-col overflow-hidden no-underline"
+    <GlassCard
+      as="article"
+      glow={big}
+      interactive
+      className="h-full overflow-hidden"
     >
-      <span
-        className={`relative block w-full overflow-hidden border-b border-neutral-border bg-neutral-light ${
-          big ? "h-[300px] md:h-[380px]" : "h-[220px]"
-        }`}
-      >
-        {image}
-      </span>
-      <span className={`flex flex-1 flex-col bg-white ${big ? "p-8 md:p-9" : "p-6"}`}>
-        <span className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="meta-tag">{label}</span>
-          <span className="text-xs font-medium text-neutral-muted">
-            {formatPostDate(blog.createdAt)}
+      <Link href={getPostHref(blog)} className="group flex h-full flex-col no-underline">
+        <div
+          className={`relative w-full overflow-hidden border-b border-white/10 bg-white/[0.05] ${
+            big ? "h-[280px] md:h-[380px]" : "h-[220px]"
+          }`}
+        >
+          {image}
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
+        </div>
+        <div className={`flex flex-1 flex-col ${big ? "p-7 md:p-9" : "p-6"}`}>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <span className="meta-tag">{blog.category}</span>
+            <span className="text-[14px] text-txt/60">
+              {formatPostDate(blog.updatedAt || blog.createdAt)} · {blog.readingTime}
+            </span>
+          </div>
+          <h3
+            className={`font-display font-semibold leading-snug tracking-[-0.025em] text-txt transition-colors group-hover:text-lavender ${
+              big ? "text-[clamp(24px,2.5vw,32px)]" : "text-[21px]"
+            }`}
+          >
+            {blog.title}
+          </h3>
+          <p
+            className={`mt-3 line-clamp-3 flex-1 leading-relaxed text-txt/72 ${
+              big ? "text-[16px]" : "text-[15px]"
+            }`}
+          >
+            {getExcerpt(blog)}
+          </p>
+          <span className="link-arrow mt-6 text-[14px]">
+            Read Article <ArrowRight size={15} className="btn-arrow" aria-hidden="true" />
           </span>
-        </span>
-        <span
-          className={`font-display font-bold leading-snug tracking-[-0.025em] text-brand-midnight transition-colors group-hover:text-brand-ocean ${
-            big ? "text-[clamp(24px,2.5vw,32px)]" : "text-xl"
-          }`}
-        >
-          {blog.title}
-        </span>
-        <span
-          className={`mt-3 line-clamp-2 flex-1 leading-relaxed text-brand-slate ${
-            big ? "text-[15.5px]" : "text-[14.5px]"
-          }`}
-        >
-          {getExcerpt(blog)}
-        </span>
-        <span className="link-arrow mt-6 text-xs">
-          Read More <ArrowRight size={14} />
-        </span>
-      </span>
-    </Link>
+        </div>
+      </Link>
+    </GlassCard>
   );
 }
 
 export default function BlogPage() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All posts");
+  const [selectedCategory, setSelectedCategory] =
+    useState<(typeof BLOG_CATEGORIES)[number]>("All posts");
   const [visibleCount, setVisibleCount] = useState(6);
 
   const updateSearch = (value: string) => {
     setSearchQuery(value);
     setVisibleCount(6);
   };
-  const updateCategory = (value: string) => {
+  const updateCategory = (value: (typeof BLOG_CATEGORIES)[number]) => {
     setSelectedCategory(value);
     setVisibleCount(6);
   };
 
-  const query = searchQuery.toLowerCase();
-  const filteredBlogs = blogs.filter(
-    (blog) =>
-      (blog.title.toLowerCase().includes(query) ||
-        blog.content.toLowerCase().includes(query)) &&
-      matchesCategory(blog, selectedCategory)
-  );
-  const isFiltered = searchQuery !== "" || selectedCategory !== "All posts";
+  const query = searchQuery.trim().toLowerCase();
+  const filteredBlogs = blogs.filter((blog) => {
+    const categoryMatch =
+      selectedCategory === "All posts" || blog.category === selectedCategory;
+    if (!categoryMatch) return false;
+    if (!query) return true;
+    const haystack = [
+      blog.title,
+      blog.excerpt,
+      blog.category,
+      blog.keywords.join(" "),
+      blog.content,
+    ]
+      .join(" ")
+      .toLowerCase();
+    return haystack.includes(query);
+  });
+
+  const isFiltered = query !== "" || selectedCategory !== "All posts";
 
   const loadMore = (
     <div className="mt-14 flex justify-center">
@@ -170,32 +162,32 @@ export default function BlogPage() {
         onClick={() => setVisibleCount((prev) => prev + 6)}
         className="btn btn-secondary btn-lg"
       >
-        Load More
+        Load More Articles
       </button>
     </div>
   );
 
   return (
-    <main className="bg-white">
+    <main className="bg-transparent">
       <PageHero
-        eyebrow="Journal"
+        eyebrow="Engineering & Design Journal"
         title={
           <>
-            Insights &amp; <span className="text-editorial-accent">Ideas</span>
+            Insights on modern <span className="text-editorial-accent">web craft</span>
           </>
         }
-        description="Thoughts on software architecture, UI/UX design trends, and building scalable digital products for ambitious brands."
+        description="In-depth guides on Next.js architecture, conversion-focused UI/UX design, technical SEO, and building high-performance web applications."
       />
 
-      {/* ── EDITORIAL FILTER & SEARCH BAR ── */}
-      <section className="sticky top-16 z-40 border-b border-neutral-border bg-white/95 py-3 backdrop-blur-md">
+      {/* ── FILTER & SEARCH BAR ── */}
+      <section className="sticky top-[84px] z-40 border-b border-white/10 bg-ink/85 py-3 backdrop-blur-xl">
         <div className="container-wide flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div
             role="group"
-            aria-label="Filter posts by category"
-            className="flex gap-7 overflow-x-auto"
+            aria-label="Filter articles by topic"
+            className="flex gap-6 overflow-x-auto"
           >
-            {CATEGORIES.map((cat) => (
+            {BLOG_CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
@@ -209,20 +201,20 @@ export default function BlogPage() {
               </button>
             ))}
           </div>
-          <div className="relative w-full md:max-w-[280px]">
+          <div className="relative w-full md:max-w-[290px]">
             <label htmlFor="blog-search" className="sr-only">
-              Search posts
+              Search articles
             </label>
             <input
               id="blog-search"
               type="search"
-              placeholder="Search..."
+              placeholder="Search topics, Next.js, SEO..."
               value={searchQuery}
               onChange={(e) => updateSearch(e.target.value)}
-              className="field !py-2.5 pr-10 text-sm"
+              className="field !py-2.5 pr-10 text-[14px]"
             />
-            <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-muted">
-              <Icon name="search" size={16} />
+            <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-txt/60">
+              <Search size={16} aria-hidden="true" />
             </span>
           </div>
         </div>
@@ -230,29 +222,36 @@ export default function BlogPage() {
 
       <div aria-live="polite">
         {filteredBlogs.length === 0 ? (
-          <section className="bg-neutral-off py-28 text-center">
+          <section className="bg-white/[0.02] py-28 text-center">
             <div className="container-wide">
-              <div className="panel mx-auto max-w-lg p-12">
-                <h2 className="h3-text">No matching posts found</h2>
+              <GlassCard className="mx-auto max-w-lg p-12">
+                <h2 className="h3-text">No matching articles found</h2>
                 <p className="body-text mt-3">
-                  Try adjusting your search query or switching categories.
+                  Try another search keyword or switch back to all topics.
                 </p>
-              </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setSelectedCategory("All posts");
+                  }}
+                  className="btn btn-secondary mt-7"
+                >
+                  Reset Filters
+                </button>
+              </GlassCard>
             </div>
           </section>
         ) : isFiltered ? (
-          /* ── FILTERED SEARCH RESULTS GRID ── */
-          <section className="section bg-neutral-off">
+          <section className="section bg-white/[0.02]">
             <div className="container-wide">
-              <h2 className="h3-text mb-10">Search Results ({filteredBlogs.length})</h2>
+              <h2 className="h3-text mb-10">
+                {selectedCategory === "All posts" ? "Search Results" : selectedCategory} (
+                {filteredBlogs.length})
+              </h2>
               <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
                 {filteredBlogs.slice(0, visibleCount).map((blog) => (
-                  <PostCard
-                    key={blog.id}
-                    blog={blog}
-                    variant="grid"
-                    label="Insight • 4 min read"
-                  />
+                  <PostCard key={blog.id} blog={blog} variant="grid" />
                 ))}
               </div>
               {filteredBlogs.length > visibleCount && loadMore}
@@ -260,27 +259,19 @@ export default function BlogPage() {
           </section>
         ) : (
           <>
-            {/* ── LATEST BLOG POSTS (Editorial Magazine Lead + Ruled Stack) ── */}
-            <section className="section-sm border-b border-neutral-border bg-white pt-16 md:pt-20">
+            {/* ── FEATURED LEAD + EDITORIAL STACK ── */}
+            <section className="section-sm border-b border-white/10 pt-16 md:pt-20">
               <div className="container-wide">
-                <h2 className="h3-text mb-10">Latest Blog Posts</h2>
+                <h2 className="h3-text mb-10">Featured Guides</h2>
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
                   <Reveal className="lg:col-span-7">
-                    <PostCard
-                      blog={filteredBlogs[0]}
-                      variant="featured"
-                      label="Featured • 5 min read"
-                    />
+                    <PostCard blog={filteredBlogs[0]} variant="featured" />
                   </Reveal>
                   {filteredBlogs.length > 1 && (
-                    <div className="flex flex-col lg:col-span-5 lg:border-l lg:border-neutral-border lg:pl-10">
+                    <div className="flex flex-col lg:col-span-5 lg:border-l lg:border-white/10 lg:pl-10">
                       {filteredBlogs.slice(1, 4).map((blog, i) => (
                         <Reveal key={blog.id} delay={i * 0.06} className="flex flex-1">
-                          <PostCard
-                            blog={blog}
-                            variant="compact"
-                            label="Engineering • 3 min read"
-                          />
+                          <PostCard blog={blog} variant="compact" />
                         </Reveal>
                       ))}
                     </div>
@@ -289,14 +280,14 @@ export default function BlogPage() {
               </div>
             </section>
 
-            {/* ── ALL BLOG ── */}
-            <section className="section bg-neutral-off">
+            {/* ── ALL ARTICLES ── */}
+            <section className="section bg-white/[0.02]">
               <div className="container-wide">
-                <h2 className="h3-text mb-10">All blog</h2>
+                <h2 className="h3-text mb-10">All Articles</h2>
                 <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
                   {filteredBlogs.slice(4, 4 + visibleCount).map((blog, i) => (
                     <Reveal key={blog.id} delay={(i % 3) * 0.06} className="h-full">
-                      <PostCard blog={blog} variant="grid" label="Best • 4 min read" />
+                      <PostCard blog={blog} variant="grid" />
                     </Reveal>
                   ))}
                 </div>
